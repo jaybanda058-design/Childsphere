@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Childsphere – Youth-led movement in Zambia. Children's rights, wellbeing, emergency support, activities for all ages, and community impact. Every child matters.">
+<title>Childsphere | Every Child's Rights &amp; Wellbeing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+============================================================ */
+:root {
+  --blue:#0284C7; --blue-d:#0369A1; --blue-dd:#075985; --blue-l:#E0F2FE; --blue-xl:#F0F9FF;
+  --teal:#0D9488; --teal-l:#CCFBF1;
+  --amber:#D97706; --amber-l:#FEF3C7; --sun:#FBBF24;
+  --rose:#E11D48; --rose-l:#FFE4E6;
+  --violet:#7C3AED; --violet-l:#EDE9FE;
+  --green:#059669; --green-l:#D1FAE5;
+  --ink:#0B1D30; --ink2:#1E3A52; --ink3:#2E4A68;
+  --muted:#64748B; --border:rgba(2,132,199,0.13);
+  --paper:#F0F9FF; --white:#FFFFFF;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.06);
+  --shadow-md:0 8px 24px rgba(0,0,0,.09);
+  --shadow-lg:0 20px 48px rgba(0,0,0,.12);
+  --shadow-xl:0 32px 80px rgba(0,0,0,.16);
+  --r6:6px; --r12:12px; --r16:16px; --r20:20px; --r24:24px; --r32:32px; --r99:999px;
+}
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; font-size:16px; }
+body { font-family:'Outfit',system-ui,sans-serif; background:var(--paper); color:var(--ink); overflow-x:hidden; line-height:1.6; }
+img { max-width:100%; display:block; }
+a { text-decoration:none; color:inherit; }
+button { cursor:pointer; font-family:inherit; }
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--paper); }
+::-webkit-scrollbar-thumb { background:var(--blue); border-radius:99px; }
+
+/* ============================================================
+   TYPOGRAPHY
+============================================================ */
+.display { font-family:'Outfit',sans-serif; font-weight:900; line-height:1.0; letter-spacing:-.03em; }
+.serif { font-family:'Lora',serif; }
+h1,h2,h3,h4,h5 { font-family:'Outfit',sans-serif; font-weight:800; line-height:1.1; letter-spacing:-.02em; }
+
+/* ============================================================
+   UTILITY
+============================================================ */
+.container { max-width:1300px; margin:0 auto; padding:0 1.75rem; }
+.section { padding:6rem 1.75rem; }
+.section-sm { padding:4rem 1.75rem; }
+.sec-inner { max-width:1300px; margin:0 auto; }
+.text-center { text-align:center; }
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; }
+.flex { display:flex; }
+.items-center { align-items:center; }
+.gap-4 { gap:1rem; }
+.gap-3 { gap:.75rem; }
+.mt-1 { margin-top:.5rem; }
+.mt-2 { margin-top:1rem; }
+.mt-3 { margin-top:1.5rem; }
+.mt-4 { margin-top:2rem; }
+.mt-6 { margin-top:3rem; }
+
+/* TAGS / PILLS */
+.tag {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:4px 14px; border-radius:var(--r99);
+  font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+}
+.tag-blue { background:rgba(2,132,199,.1); color:var(--blue-d); }
+.tag-teal { background:var(--teal-l); color:var(--teal); }
+.tag-amber { background:var(--amber-l); color:var(--amber); }
+.tag-rose { background:var(--rose-l); color:var(--rose); }
+.tag-violet { background:var(--violet-l); color:var(--violet); }
+.tag-green { background:var(--green-l); color:var(--green); }
+.tag-white { background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.2); }
+
+/* SECTION HEADING BLOCK */
+.sec-head { margin-bottom:3rem; }
+.sec-head .sec-title { font-size:clamp(2rem,3.5vw,2.9rem); color:var(--ink); margin-top:.5rem; }
+.sec-head .sec-title em { font-style:normal; color:var(--blue); }
+.sec-head .sec-sub { font-size:1.05rem; color:var(--muted); margin-top:.75rem; max-width:560px; }
+
+/* BUTTONS */
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:13px 26px; border-radius:var(--r99);
+  font-size:.9rem; font-weight:700; transition:.22s;
+  border:none; white-space:nowrap;
+}
+.btn-primary { background:var(--blue); color:#fff; box-shadow:0 4px 16px rgba(2,132,199,.3); }
+.btn-primary:hover { background:var(--blue-d); transform:translateY(-2px); box-shadow:0 8px 24px rgba(2,132,199,.38); }
+.btn-dark { background:var(--ink); color:#fff; }
+.btn-dark:hover { background:var(--ink2); transform:translateY(-2px); }
+.btn-white { background:#fff; color:var(--blue); box-shadow:0 4px 16px rgba(0,0,0,.15); }
+.btn-white:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,0,0,.2); }
+.btn-outline-white { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.45); }
+.btn-outline-white:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.8); }
+.btn-sun { background:var(--sun); color:var(--ink); box-shadow:0 4px 16px rgba(251,191,36,.35); }
+.btn-sun:hover { transform:translateY(-2px) scale(1.02); box-shadow:0 8px 28px rgba(251,191,36,.45); }
+.btn-rose { background:var(--rose); color:#fff; box-shadow:0 4px 16px rgba(225,29,72,.3); }
+.btn-rose:hover { transform:translateY(-2px); }
+.btn-sm { padding:9px 18px; font-size:.82rem; }
+.btn-lg { padding:16px 36px; font-size:1rem; }
+
+/* CARDS */
+.card {
+  background:var(--white); border-radius:var(--r24);
+  border:1px solid var(--border); transition:.3s;
+  overflow:hidden;
+}
+.card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+.card-dark { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); }
+
+/* FADE IN ON SCROLL */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:.1s; }
+.reveal-delay-2 { transition-delay:.2s; }
+.reveal-delay-3 { transition-delay:.3s; }
+.reveal-delay-4 { transition-delay:.4s; }
+
+/* ============================================================
+   ── NAVBAR ──
+============================================================ */
+#navbar {
+  position:sticky; top:0; z-index:500;
+  background:rgba(240,249,255,.95);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+#navbar.scrolled { box-shadow:0 4px 24px rgba(0,0,0,.08); }
+.nav-container {
+  max-width:1300px; margin:0 auto;
+  padding:0 1.75rem;
+  height:72px;
+  display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
+}
+.nav-brand { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.nav-brand img { height:42px; border-radius:10px; }
+.brand-name { font-size:1.4rem; font-weight:900; color:var(--blue-d); line-height:1; }
+.brand-tagline { font-size:.62rem; font-weight:600; color:var(--blue); letter-spacing:.12em; text-transform:uppercase; margin-top:2px; }
+.nav-links {
+  display:flex; align-items:center; gap:2px; flex-wrap:nowrap;
+}
+.nav-links a {
+  padding:7px 11px; border-radius:var(--r99);
+  font-size:.82rem; font-weight:600; color:#334155;
+  transition:.2s;
+}
+.nav-links a:hover { background:rgba(2,132,199,.09); color:var(--blue-d); }
+.nav-links a.nav-emg { color:var(--rose); font-weight:800; }
+.nav-links a.nav-emg:hover { background:rgba(225,29,72,.08); }
+.nav-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.nav-donate {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:9px 18px; background:var(--blue); color:#fff;
+  border-radius:var(--r99); font-size:.82rem; font-weight:800;
+  transition:.22s; box-shadow:0 4px 14px rgba(2,132,199,.3);
+  white-space:nowrap;
+}
+.nav-donate:hover { background:var(--blue-d); transform:translateY(-2px); }
+.hamburger-btn {
+  display:none; background:none; border:none;
+  font-size:1.4rem; color:var(--blue-d);
+  padding:6px; border-radius:var(--r12);
+  transition:.2s;
+}
+.hamburger-btn:hover { background:var(--blue-l); }
+
+/* Mobile drawer */
+#mobileDrawer {
+  display:none; flex-direction:column; gap:4px;
+  padding:1rem 1.5rem 1.25rem;
+  background:rgba(240,249,255,.98);
+  border-top:1px solid var(--border);
+  max-height:90vh; overflow-y:auto;
+}
+#mobileDrawer a {
+  padding:11px 16px; border-radius:var(--r12);
+  font-size:.9rem; font-weight:600; color:#334155;
+  transition:.15s;
+}
+#mobileDrawer a:hover { background:rgba(2,132,199,.08); color:var(--blue-d); }
+#mobileDrawer a.mob-emg { color:var(--rose); font-weight:800; }
+#mobileDrawer .mob-donate {
+  margin-top:8px; padding:13px 16px;
+  background:var(--blue); color:#fff;
+  border-radius:var(--r12); font-weight:800; text-align:center;
+}
+
+/* ============================================================
+   ── HERO ──
+============================================================ */
+#hero {
+  position:relative; min-height:100vh;
+  display:flex; align-items:center;
+  overflow:hidden;
+  background:var(--ink);
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 80% 80% at 5% 40%, rgba(2,132,199,.5), transparent 65%),
+    radial-gradient(ellipse 60% 60% at 85% 15%, rgba(124,58,237,.32), transparent 65%),
+    radial-gradient(ellipse 50% 50% at 60% 90%, rgba(13,148,136,.22), transparent 65%);
+}
+.hero-grid-pattern {
+  position:absolute; inset:0; z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:56px 56px;
+}
+.hero-inner {
+  position:relative; z-index:1;
+  max-width:1300px; margin:0 auto; padding:7rem 1.75rem 6rem;
+  display:grid; grid-template-columns:58% 1fr; gap:4rem; align-items:center;
+}
+.hero-kicker {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 18px; background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2); border-radius:var(--r99);
+  color:#fff; font-size:.75rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero-pulse {
+  width:9px; height:9px; border-radius:50%; background:var(--sun); flex-shrink:0;
+  animation:pulse-anim 1.8s ease-in-out infinite;
+}
+@keyframes pulse-anim { 0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.6);} 50%{box-shadow:0 0 0 6px rgba(251,191,36,0);} }
+.hero-h1 {
+  font-size:clamp(3rem,6vw,5.2rem); font-weight:900; color:#fff;
+  line-height:1.0; letter-spacing:-.04em; margin-bottom:1.5rem;
+}
+.hero-h1 .accent { color:var(--sun); }
+.hero-h1 .accent2 { color:#7DD3FC; }
+.hero-desc { font-size:1.15rem; color:rgba(255,255,255,.72); line-height:1.72; max-width:520px; margin-bottom:2.5rem; font-weight:300; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:3rem; }
+.hero-stats-row {
+  display:flex; gap:2rem; flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.12); padding-top:2rem;
+}
+.hero-stat-item { }
+.hs-num { font-size:1.9rem; font-weight:900; color:var(--sun); line-height:1; }
+.hs-lbl { font-size:.72rem; color:rgba(255,255,255,.55); text-transform:uppercase; letter-spacing:.09em; margin-top:2px; font-weight:600; }
+/* Hero right panel */
+.hero-panel { display:flex; flex-direction:column; gap:14px; }
+.hero-img-wrap {
+  border-radius:24px; overflow:hidden;
+  background:rgba(255,255,255,.08); padding:5px;
+  box-shadow:0 32px 64px rgba(0,0,0,.35);
+}
+.hero-img-wrap img { border-radius:20px; width:100%; }
+.hero-vid-preview {
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:18px; padding:14px 16px;
+  display:flex; align-items:center; gap:12px;
+}
+.hvp-play {
+  width:44px; height:44px; border-radius:50%;
+  background:var(--sun); display:flex; align-items:center; justify-content:center;
+  color:var(--ink); font-size:1rem; flex-shrink:0;
+  transition:.2s;
+}
+.hvp-play:hover { transform:scale(1.1); }
+.hvp-text { font-size:.82rem; color:rgba(255,255,255,.8); font-weight:600; }
+.hvp-sub { font-size:.72rem; color:rgba(255,255,255,.45); }
+
+/* ============================================================
+   ── ABOUT ──
+============================================================ */
+#about { background:var(--white); }
+.about-layout { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+.about-text p { font-size:1.05rem; color:var(--muted); line-height:1.8; margin-top:1rem; }
+.about-cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.about-card {
+  padding:26px; border-radius:var(--r20);
+  border:1px solid rgba(0,0,0,.05);
+  transition:.3s;
+}
+.about-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+.about-card .ac-icon { font-size:1.8rem; margin-bottom:14px; }
+.about-card h4 { font-size:1rem; font-weight:700; margin-bottom:6px; }
+.about-card p { font-size:.875rem; color:var(--muted); line-height:1.55; }
+.ac-blue { background:var(--blue-xl); }
+.ac-green { background:#ECFDF5; }
+.ac-amber { background:#FFFBEB; }
+.ac-violet { background:#F5F3FF; }
+
+/* ============================================================
+   ── VIDEOS (with thumbnails & embeds) ──
+============================================================ */
+#videos { background:var(--ink); position:relative; overflow:hidden; }
+#videos::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 10% 50%, rgba(2,132,199,.3), transparent 65%),
+    radial-gradient(ellipse 45% 45% at 90% 20%, rgba(124,58,237,.2), transparent 65%);
+  pointer-events:none;
+}
+.videos-inner { position:relative; z-index:1; max-width:1300px; margin:0 auto; }
+.videos-head {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom:3rem; flex-wrap:wrap; gap:1.5rem;
+}
+.video-main-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.vid-card {
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r24); overflow:hidden;
+  transition:.35s; cursor:pointer;
+  position:relative;
+}
+.vid-card:hover { transform:translateY(-8px); border-color:rgba(2,132,199,.5); box-shadow:0 30px 60px rgba(0,0,0,.35); }
+/* Thumbnail overlay mode */
+.vid-thumb-wrap {
+  position:relative; aspect-ratio:16/9; overflow:hidden; cursor:pointer;
+}
+.vid-thumb { width:100%; height:100%; object-fit:cover; display:block; transition:.4s; }
+.vid-card:hover .vid-thumb { transform:scale(1.04); }
+.vid-play-overlay {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.35); transition:.2s;
+}
+.vid-card:hover .vid-play-overlay { background:rgba(0,0,0,.2); }
+.vid-play-btn {
+  width:64px; height:64px; border-radius:50%;
+  background:rgba(255,255,255,.95); display:flex; align-items:center; justify-content:center;
+  color:var(--blue-d); font-size:1.4rem; transition:.2s;
+  box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+.vid-card:hover .vid-play-btn { transform:scale(1.12); }
+/* Embed iframe - hidden initially */
+.vid-embed-wrap { position:relative; aspect-ratio:16/9; display:none; }
+.vid-embed-wrap iframe { width:100%; height:100%; border:none; display:block; }
+.vid-embed-wrap.active { display:block; }
+.vid-thumb-wrap.hidden { display:none; }
+.vid-body { padding:20px 24px 24px; }
+.vid-chip {
+  display:inline-block; padding:3px 12px; border-radius:var(--r99);
+  font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;
+}
+.vc-yellow { background:var(--sun); color:var(--ink); }
+.vc-green { background:#34D399; color:#064E3B; }
+.vc-pink { background:#F472B6; color:#831843; }
+.vc-red { background:var(--rose); color:#fff; }
+.vc-violet { background:#A78BFA; color:#3B0764; }
+.vc-teal { background:#2DD4BF; color:#134E4A; }
+.vid-body h4 { font-size:1rem; font-weight:700; color:#fff; margin-bottom:6px; }
+.vid-body p { font-size:.875rem; color:rgba(255,255,255,.5); line-height:1.5; }
+/* Featured big video */
+.vid-featured {
+  grid-column:1/-1; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1); border-radius:var(--r24);
+  overflow:hidden; transition:.3s;
+}
+.vid-featured .vid-thumb { height:380px; object-fit:cover; }
+
+/* ============================================================
+   ── PILLARS ──
+============================================================ */
+#whatwedo { background:var(--white); }
+.pillars-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:3rem; }
+.pillar-card {
+  padding:28px 22px; border-radius:var(--r20);
+  border:1px solid rgba(0,0,0,.06); transition:.3s; cursor:default;
+}
+.pillar-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+.pillar-card .p-icon { font-size:2rem; margin-bottom:18px; display:block; }
+.pillar-card h3 { font-size:1rem; font-weight:800; margin-bottom:10px; }
+.pillar-card p { font-size:.875rem; color:var(--muted); line-height:1.6; }
+.pc1 { background:linear-gradient(140deg, #EFF6FF, #DBEAFE); }
+.pc2 { background:linear-gradient(140deg, #ECFDF5, #D1FAE5); }
+.pc3 { background:linear-gradient(140deg, #F5F3FF, #EDE9FE); }
+.pc4 { background:linear-gradient(140deg, #FFF1F2, #FFE4E6); }
+
+/* ============================================================
+   ── ACTIVITIES FOR ALL AGES ──
+============================================================ */
+#activities { background:var(--paper); }
+.age-tabs {
+  display:flex; gap:8px; flex-wrap:wrap; margin-bottom:2.5rem;
+}
+.age-tab {
+  padding:8px 18px; border-radius:var(--r99);
+  font-size:.85rem; font-weight:700;
+  border:1.5px solid var(--border); background:var(--white);
+  color:var(--muted); transition:.22s;
+  cursor:pointer;
+}
+.age-tab:hover { border-color:var(--blue); color:var(--blue-d); }
+.age-tab.active { background:var(--blue-d); color:#fff; border-color:var(--blue-d); }
+.activities-panel { display:none; }
+.activities-panel.active { display:block; }
+.activities-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.activity-card {
+  background:var(--white); border-radius:var(--r20);
+  border:1px solid rgba(0,0,0,.06);
+  overflow:hidden; transition:.3s;
+  position:relative;
+}
+.activity-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+.activity-card-img { width:100%; height:160px; object-fit:cover; display:block; }
+.activity-card-color { width:100%; height:120px; display:flex; align-items:center; justify-content:center; font-size:3rem; }
+.activity-body { padding:18px 20px 22px; }
+.activity-age-badge {
+  display:inline-block; padding:3px 10px; border-radius:var(--r99);
+  font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px;
+}
+.activity-body h4 { font-size:1rem; font-weight:700; margin-bottom:6px; }
+.activity-body p { font-size:.84rem; color:var(--muted); line-height:1.55; margin-bottom:14px; }
+.activity-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.activity-meta span { font-size:.75rem; color:var(--muted); display:flex; align-items:center; gap:4px; font-weight:600; }
+/* mini quiz inside activity */
+.mini-quiz-trigger {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:7px 16px; border-radius:var(--r99);
+  background:var(--blue-xl); color:var(--blue-d);
+  font-size:.8rem; font-weight:700; border:none;
+  transition:.2s; margin-top:10px;
+}
+.mini-quiz-trigger:hover { background:var(--blue-l); }
+.mini-quiz-panel {
+  display:none; margin-top:14px; padding:16px;
+  background:#F8FAFF; border-radius:var(--r16);
+  border:1px solid var(--border);
+}
+.mini-quiz-panel.open { display:block; }
+.mq-q { font-size:.875rem; font-weight:600; margin-bottom:10px; }
+.mq-opts { display:flex; flex-direction:column; gap:6px; }
+.mq-opt {
+  padding:8px 14px; border-radius:var(--r12);
+  border:1.5px solid var(--border); background:#fff;
+  font-size:.82rem; font-weight:500; text-align:left;
+  transition:.18s;
+}
+.mq-opt:hover { border-color:var(--blue); background:var(--blue-xl); color:var(--blue-d); }
+.mq-opt.correct { background:#ECFDF5; border-color:#34D399; color:#065F46; }
+.mq-opt.wrong { background:#FFF1F2; border-color:var(--rose); color:#9F1239; }
+.mq-feedback { font-size:.82rem; font-weight:700; margin-top:8px; padding:8px 12px; border-radius:var(--r12); }
+.mq-feedback.win { background:#ECFDF5; color:#065F46; }
+.mq-feedback.lose { background:#FFF1F2; color:#9F1239; }
+/* drawing / coloring pad */
+.color-pad { padding:16px; background:#fff; border-radius:var(--r16); border:1px solid var(--border); margin-top:12px; display:none; }
+.color-pad.open { display:block; }
+.color-pad canvas { border-radius:var(--r12); border:1px solid #E2E8F0; touch-action:none; width:100%; }
+.color-pad-tools { display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+.color-swatch { width:26px; height:26px; border-radius:50%; border:2px solid transparent; cursor:pointer; transition:.15s; }
+.color-swatch.selected { border-color:var(--ink); transform:scale(1.15); }
+.color-pad-btns { display:flex; gap:6px; }
+.pad-btn { padding:5px 12px; font-size:.75rem; font-weight:700; border-radius:var(--r99); border:1.5px solid var(--border); background:#fff; transition:.18s; }
+.pad-btn:hover { background:var(--blue-xl); border-color:var(--blue); }
+/* story form */
+.story-form { display:none; margin-top:12px; }
+.story-form.open { display:block; }
+.story-form textarea {
+  width:100%; border-radius:var(--r12); border:1.5px solid var(--border);
+  padding:12px; font-family:inherit; font-size:.875rem; resize:vertical;
+  min-height:80px; outline:none; transition:border .2s;
+}
+.story-form textarea:focus { border-color:var(--blue); }
+.story-form .share-btn {
+  margin-top:8px; padding:9px 20px; background:var(--blue); color:#fff;
+  border-radius:var(--r99); font-size:.82rem; font-weight:700; border:none; transition:.2s;
+}
+.story-form .share-btn:hover { background:var(--blue-d); }
+/* signup form in activities */
+.signup-form {
+  background:var(--white); border-radius:var(--r20);
+  border:1px solid var(--border); padding:28px; margin-top:2.5rem;
+}
+.signup-form h3 { font-size:1.1rem; font-weight:800; margin-bottom:6px; }
+.signup-form p { font-size:.875rem; color:var(--muted); margin-bottom:1.25rem; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+.form-field { display:flex; flex-direction:column; gap:5px; }
+.form-field label { font-size:.78rem; font-weight:700; color:var(--ink); letter-spacing:.04em; text-transform:uppercase; }
+.form-field input, .form-field select, .form-field textarea {
+  padding:11px 14px; border-radius:var(--r12); border:1.5px solid var(--border);
+  font-family:inherit; font-size:.9rem; outline:none; transition:border .2s; background:#fff;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color:var(--blue); }
+.form-full { grid-column:1/-1; }
+.form-submit {
+  padding:12px 28px; background:var(--blue); color:#fff;
+  border:none; border-radius:var(--r99); font-size:.9rem; font-weight:800;
+  transition:.22s; box-shadow:0 4px 14px rgba(2,132,199,.3);
+}
+.form-submit:hover { background:var(--blue-d); transform:translateY(-1px); }
+.form-success {
+  display:none; padding:16px; background:#ECFDF5;
+  border-radius:var(--r12); font-size:.9rem; font-weight:600; color:#065F46;
+  text-align:center; margin-top:10px;
+}
+
+/* ============================================================
+   ── IMPACT ──
+============================================================ */
+#impact {
+  background:var(--blue-d); position:relative; overflow:hidden;
+}
+#impact::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 70% 70% at 80% 20%, rgba(124,58,237,.25), transparent 70%);
+  pointer-events:none;
+}
+.impact-title { font-size:clamp(2rem,3.5vw,2.75rem); color:#fff; text-align:center; margin-bottom:3rem; }
+.impact-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; position:relative; z-index:1; }
+.impact-card {
+  background:rgba(255,255,255,.1); backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.15); border-radius:var(--r24);
+  padding:32px 20px; text-align:center; transition:.3s;
+}
+.impact-card:hover { background:rgba(255,255,255,.18); transform:translateY(-4px); }
+.i-number { font-size:clamp(2.2rem,4vw,3rem); font-weight:900; color:var(--sun); line-height:1; display:block; }
+.i-label { font-size:.8rem; color:rgba(255,255,255,.72); text-transform:uppercase; letter-spacing:.08em; margin-top:8px; font-weight:600; }
+
+/* ============================================================
+   ── PROGRAMS ──
+============================================================ */
+#programs { background:var(--white); }
+.programs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:3rem; }
+.program-card {
+  border-radius:var(--r24); overflow:hidden;
+  border:1px solid rgba(0,0,0,.07); background:var(--white);
+  transition:.35s;
+}
+.program-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-xl); }
+.program-card .cover { overflow:hidden; position:relative; }
+.program-card img { width:100%; height:210px; object-fit:cover; display:block; transition:transform .5s; }
+.program-card:hover img { transform:scale(1.06); }
+.program-body { padding:26px; }
+.program-chip {
+  display:inline-block; padding:4px 14px; border-radius:var(--r99);
+  font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:12px;
+}
+.program-body h4 { font-size:1.05rem; font-weight:800; margin-bottom:8px; }
+.program-body p { font-size:.875rem; color:var(--muted); line-height:1.6; margin-bottom:14px; }
+.prog-link { font-size:.82rem; font-weight:700; color:var(--blue); display:flex; align-items:center; gap:5px; }
+.prog-link:hover { color:var(--blue-d); }
+
+/* ============================================================
+   ── GALLERY with real folder navigation ──
+============================================================ */
+#gallery { background:var(--paper); }
+.gallery-folders-view { display:block; }
+.gallery-folder-view { display:none; }
+.gallery-folder-view.active { display:block; }
+.folder-back-btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 18px; border-radius:var(--r99);
+  background:var(--white); border:1.5px solid var(--border);
+  font-size:.85rem; font-weight:700; color:var(--ink);
+  transition:.2s; margin-bottom:2rem;
+}
+.folder-back-btn:hover { border-color:var(--blue); color:var(--blue-d); }
+.folder-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.folder-item {
+  border-radius:var(--r20); overflow:hidden;
+  border:2px solid var(--border); background:var(--white);
+  cursor:pointer; transition:.3s; padding:0;
+}
+.folder-item:hover { border-color:var(--blue); transform:translateY(-4px); box-shadow:var(--shadow-md); }
+.folder-cover { width:100%; aspect-ratio:1; overflow:hidden; position:relative; }
+.folder-cover img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.folder-item:hover .folder-cover img { transform:scale(1.08); }
+.folder-cover-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.6), transparent 50%);
+  display:flex; align-items:flex-end; padding:12px;
+}
+.folder-icon-bg {
+  width:100%; aspect-ratio:1; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:8px;
+}
+.folder-icon { font-size:2.5rem; }
+.folder-info { padding:14px; }
+.folder-name { font-size:.9rem; font-weight:800; margin-bottom:2px; }
+.folder-count { font-size:.75rem; color:var(--muted); font-weight:600; }
+/* Inside folder - image grid */
+.photo-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.photo-item {
+  aspect-ratio:1; border-radius:var(--r16); overflow:hidden;
+  cursor:pointer; transition:.3s; position:relative;
+}
+.photo-item img { width:100%; height:100%; object-fit:cover; transition:.4s; }
+.photo-item:hover img { transform:scale(1.1); }
+.photo-item-overlay {
+  position:absolute; inset:0; background:rgba(0,0,0,.4);
+  opacity:0; transition:.2s; display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:1.3rem;
+}
+.photo-item:hover .photo-item-overlay { opacity:1; }
+/* Lightbox */
+#lightbox {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,.92); z-index:2000;
+  align-items:center; justify-content:center;
+}
+#lightbox.open { display:flex; }
+#lightbox img { max-width:90vw; max-height:90vh; border-radius:var(--r16); box-shadow:var(--shadow-xl); }
+.lb-close {
+  position:absolute; top:20px; right:24px;
+  background:rgba(255,255,255,.15); border:none; color:#fff;
+  font-size:1.4rem; width:44px; height:44px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; transition:.2s;
+}
+.lb-close:hover { background:rgba(255,255,255,.3); }
+.lb-nav {
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(255,255,255,.12); border:none; color:#fff;
+  font-size:1.3rem; width:48px; height:48px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; transition:.2s;
+}
+.lb-nav:hover { background:rgba(255,255,255,.25); }
+.lb-prev { left:20px; }
+.lb-next { right:20px; }
+
+/* ============================================================
+   ── DONATE (SONKA) ──
+============================================================ */
+#donate { background:var(--ink); }
+.sonka-hero {
+  max-width:900px; margin:0 auto;
+  background:linear-gradient(135deg, var(--blue-d), var(--blue-dd));
+  border-radius:var(--r32); padding:3.5rem;
+  position:relative; overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,.4);
+  text-align:center;
+}
+.sonka-hero::before {
+  content:''; position:absolute;
+  width:460px; height:460px; border-radius:50%;
+  background:rgba(255,255,255,.07);
+  top:-140px; right:-120px;
+}
+.sonka-hero::after {
+  content:''; position:absolute;
+  width:300px; height:300px; border-radius:50%;
+  background:rgba(255,255,255,.05);
+  bottom:-80px; left:-60px;
+}
+.sonka-inner { position:relative; z-index:1; }
+.sonka-live-badge {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:5px 16px; background:rgba(255,255,255,.15); border-radius:var(--r99);
+  color:#fff; font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:1.5rem;
+}
+.live-dot { width:7px; height:7px; background:var(--sun); border-radius:50%; animation:pulse-anim 1.5s ease-in-out infinite; }
+.sonka-title { font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:900; color:#fff; margin-bottom:1rem; line-height:1.1; }
+.sonka-sub { font-size:1rem; color:rgba(255,255,255,.7); max-width:500px; margin:0 auto 2rem; line-height:1.65; }
+/* Sonka iframe / embed simulation */
+.sonka-display {
+  background:rgba(255,255,255,.95); border-radius:var(--r20);
+  padding:24px; margin-bottom:2rem; box-shadow:0 8px 32px rgba(0,0,0,.25);
+  text-align:left;
+}
+.sonka-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #E2E8F0; }
+.sonka-logo { width:40px; height:40px; background:var(--blue-d); border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.1rem; font-weight:900; }
+.sonka-brand-name { font-size:.9rem; font-weight:800; color:var(--ink); }
+.sonka-brand-url { font-size:.72rem; color:var(--muted); }
+.sonka-amount-display { font-size:2rem; font-weight:900; color:var(--blue-d); margin-bottom:4px; }
+.sonka-goal-text { font-size:.82rem; color:var(--muted); margin-bottom:14px; }
+.sonka-progress-track { height:10px; background:#E2E8F0; border-radius:var(--r99); overflow:hidden; margin-bottom:8px; }
+.sonka-progress-bar { height:100%; background:linear-gradient(90deg, var(--blue), var(--teal)); border-radius:var(--r99); transition:width 1.4s ease; }
+.sonka-progress-pct { font-size:.78rem; font-weight:700; color:var(--blue-d); }
+.sonka-donors-row { display:flex; justify-content:space-between; font-size:.8rem; color:var(--muted); margin-top:10px; font-weight:600; }
+.btn-sonka {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:16px 36px; background:#fff; color:var(--blue-d);
+  border-radius:var(--r99); font-size:1rem; font-weight:900;
+  transition:.25s; box-shadow:0 8px 32px rgba(0,0,0,.25);
+}
+.btn-sonka:hover { transform:scale(1.04) translateY(-3px); box-shadow:0 16px 48px rgba(0,0,0,.3); }
+.sonka-trust { display:flex; justify-content:center; gap:2rem; margin-top:1.5rem; font-size:.82rem; color:rgba(255,255,255,.6); flex-wrap:wrap; }
+/* custom donation amount form */
+.custom-amount-row { display:flex; gap:10px; margin-top:1.5rem; flex-wrap:wrap; justify-content:center; }
+.amount-btn {
+  padding:10px 22px; border-radius:var(--r99);
+  background:rgba(255,255,255,.12); border:1.5px solid rgba(255,255,255,.2);
+  color:#fff; font-size:.9rem; font-weight:700; transition:.2s;
+}
+.amount-btn:hover, .amount-btn.sel { background:rgba(255,255,255,.22); border-color:var(--sun); color:var(--sun); }
+.amount-custom {
+  padding:10px 18px; border-radius:var(--r99); border:1.5px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.08); color:#fff; font-family:inherit; font-size:.9rem; font-weight:700;
+  width:120px; outline:none; text-align:center;
+}
+.amount-custom::placeholder { color:rgba(255,255,255,.4); }
+.amount-custom:focus { border-color:var(--sun); }
+
+/* ============================================================
+   ── EMERGENCY ──
+============================================================ */
+#emergency { background:var(--white); }
+.emg-title { font-size:clamp(2rem,3.5vw,2.75rem); font-weight:900; color:var(--rose); text-align:center; margin-bottom:.5rem; }
+.emg-sub { text-align:center; font-size:1rem; color:var(--muted); margin-bottom:3rem; font-weight:500; }
+.emg-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:740px; margin:0 auto; }
+.emg-card {
+  display:flex; align-items:center; gap:18px;
+  padding:28px; border-radius:var(--r24);
+  text-decoration:none; transition:.3s; border:2.5px solid transparent;
+}
+.emg-card:hover { transform:translateY(-5px); }
+.emg-card.red { background:#FFF5F5; border-color:#FECACA; }
+.emg-card.red:hover { border-color:#F87171; box-shadow:0 20px 48px rgba(239,68,68,.14); }
+.emg-card.cyan { background:#ECFEFF; border-color:#A5F3FC; }
+.emg-card.cyan:hover { border-color:#22D3EE; box-shadow:0 20px 48px rgba(6,182,212,.14); }
+.emg-icon-big { font-size:2.8rem; flex-shrink:0; }
+.emg-num { font-size:2.8rem; font-weight:900; line-height:1; }
+.red .emg-num { color:var(--rose); }
+.cyan .emg-num { color:#0891B2; }
+.emg-name { font-size:1rem; font-weight:800; margin-top:3px; }
+.emg-desc { font-size:.8rem; color:var(--muted); margin-top:3px; line-height:1.4; }
+.police-note { text-align:center; margin-top:1.75rem; font-size:.95rem; color:var(--muted); font-weight:600; }
+.police-note strong { color:var(--ink); }
+.crisis-note { text-align:center; margin-top:.75rem; font-size:1.05rem; font-weight:800; color:var(--rose); }
+/* Emergency contact form */
+.emg-form-section {
+  max-width:600px; margin:2.5rem auto 0;
+  background:var(--paper); border-radius:var(--r24);
+  border:1px solid var(--border); padding:2rem;
+}
+.emg-form-section h3 { font-size:1.05rem; font-weight:800; margin-bottom:.5rem; }
+.emg-form-section p { font-size:.875rem; color:var(--muted); margin-bottom:1.25rem; }
+
+/* ============================================================
+   ── TEAM ──
+============================================================ */
+#team { background:var(--paper); }
+.team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:3rem; }
+.team-card {
+  background:var(--white); border-radius:var(--r24);
+  border:1px solid rgba(0,0,0,.06); overflow:hidden; transition:.3s;
+  text-align:center;
+}
+.team-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+.team-img-wrap { position:relative; overflow:hidden; }
+.team-img-wrap img { width:100%; height:220px; object-fit:cover; display:block; transition:transform .5s; }
+.team-card:hover .team-img-wrap img { transform:scale(1.06); }
+.team-img-placeholder {
+  width:100%; height:220px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:4rem;
+}
+.team-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(2,100,160,.7), transparent 50%);
+  opacity:0; transition:.3s;
+  display:flex; align-items:flex-end; padding:16px;
+}
+.team-card:hover .team-overlay { opacity:1; }
+.team-social { display:flex; gap:8px; }
+.team-social a {
+  width:32px; height:32px; border-radius:50%;
+  background:rgba(255,255,255,.9); display:flex; align-items:center;
+  justify-content:center; color:var(--blue-d); font-size:.8rem; transition:.2s;
+}
+.team-social a:hover { background:#fff; transform:scale(1.1); }
+.team-body { padding:18px 16px 20px; }
+.team-name { font-size:1rem; font-weight:800; margin-bottom:3px; }
+.team-role { font-size:.78rem; color:var(--blue); font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+.team-bio { font-size:.82rem; color:var(--muted); line-height:1.5; margin-top:8px; }
+/* Upload form for team */
+.team-upload-section {
+  background:var(--white); border-radius:var(--r24);
+  border:1.5px dashed var(--border); padding:2rem; margin-top:2rem; text-align:center;
+}
+.team-upload-section h3 { font-size:1rem; font-weight:800; margin-bottom:.5rem; }
+.team-upload-section p { font-size:.875rem; color:var(--muted); margin-bottom:1.25rem; }
+.upload-zone {
+  border:2px dashed rgba(2,132,199,.3); border-radius:var(--r16);
+  padding:2rem; text-align:center; cursor:pointer; transition:.2s;
+  margin-bottom:1rem;
+}
+.upload-zone:hover { border-color:var(--blue); background:var(--blue-xl); }
+.upload-zone .upload-icon { font-size:2rem; color:var(--blue); margin-bottom:8px; }
+.upload-zone p { font-size:.875rem; color:var(--muted); }
+
+/* ============================================================
+   ── BLOG / STORIES ──
+============================================================ */
+#blog { background:var(--white); }
+.blog-grid { display:grid; grid-template-columns:2fr 1fr; gap:2.5rem; margin-top:3rem; }
+.blog-featured {
+  border-radius:var(--r24); overflow:hidden;
+  border:1px solid rgba(0,0,0,.07); transition:.3s; background:var(--white);
+}
+.blog-featured:hover { box-shadow:var(--shadow-lg); }
+.blog-featured .cover { overflow:hidden; position:relative; }
+.blog-featured img { width:100%; height:300px; object-fit:cover; display:block; transition:transform .5s; }
+.blog-featured:hover img { transform:scale(1.04); }
+.blog-featured-body { padding:28px; }
+.blog-cat {
+  display:inline-block; padding:3px 12px; border-radius:var(--r99);
+  font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:12px;
+}
+.blog-featured-body h3 { font-size:1.4rem; font-weight:900; margin-bottom:10px; line-height:1.2; }
+.blog-featured-body p { font-size:.9rem; color:var(--muted); line-height:1.65; margin-bottom:14px; }
+.blog-meta { font-size:.78rem; color:var(--muted); display:flex; align-items:center; gap:12px; }
+.blog-meta span { display:flex; align-items:center; gap:4px; }
+.blog-sidebar { display:flex; flex-direction:column; gap:16px; }
+.blog-mini {
+  display:flex; gap:14px; padding:16px; border-radius:var(--r16);
+  border:1px solid rgba(0,0,0,.06); background:var(--white); transition:.3s;
+}
+.blog-mini:hover { box-shadow:var(--shadow-md); transform:translateX(3px); }
+.blog-mini-img { width:72px; height:72px; border-radius:var(--r12); overflow:hidden; flex-shrink:0; }
+.blog-mini-img img { width:100%; height:100%; object-fit:cover; }
+.blog-mini-img-placeholder { width:72px; height:72px; border-radius:var(--r12); display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0; }
+.blog-mini h4 { font-size:.875rem; font-weight:800; line-height:1.3; margin-bottom:4px; }
+.blog-mini-meta { font-size:.72rem; color:var(--muted); }
+/* Story submission form */
+.story-submit-section {
+  background:var(--paper); border-radius:var(--r24);
+  border:1px solid var(--border); padding:2.5rem; margin-top:2.5rem;
+}
+.story-submit-section h3 { font-size:1.1rem; font-weight:800; margin-bottom:.5rem; }
+.story-submit-section p { font-size:.9rem; color:var(--muted); margin-bottom:1.5rem; }
+
+/* ============================================================
+   ── TESTIMONIALS ──
+============================================================ */
+#testimonials { background:var(--paper); }
+.testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:3rem; }
+.testi-card {
+  background:var(--white); border:1px solid rgba(0,0,0,.06);
+  border-radius:var(--r24); padding:28px; transition:.3s; position:relative;
+}
+.testi-card::before {
+  content:'\201C'; position:absolute; top:16px; right:22px;
+  font-size:3.5rem; color:rgba(2,132,199,.1); font-family:Georgia,serif; line-height:1;
+}
+.testi-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+.testi-card p { font-size:.925rem; color:var(--muted); line-height:1.75; font-style:italic; margin-top:.5rem; font-family:'Lora',serif; }
+.testi-footer { display:flex; align-items:center; gap:10px; margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid rgba(0,0,0,.06); }
+.tav { width:38px; height:38px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.82rem; }
+.t-name { font-size:.875rem; font-weight:800; }
+.t-loc { font-size:.75rem; color:var(--muted); }
+
+/* ============================================================
+   ── NEWSLETTER ──
+============================================================ */
+#newsletter {
+  background:linear-gradient(135deg, var(--blue-d), var(--blue-dd));
+  padding:5rem 1.75rem; text-align:center;
+}
+.newsletter-inner { max-width:540px; margin:0 auto; }
+#newsletter h2 { font-size:clamp(1.8rem,3vw,2.5rem); color:#fff; margin-bottom:.75rem; }
+#newsletter p { font-size:1rem; color:rgba(255,255,255,.7); margin-bottom:2rem; }
+.newsletter-form { display:flex; gap:10px; max-width:440px; margin:0 auto; flex-wrap:wrap; justify-content:center; }
+.newsletter-input {
+  flex:1; min-width:200px; padding:13px 18px; border-radius:var(--r99);
+  border:1.5px solid rgba(255,255,255,.3); background:rgba(255,255,255,.12);
+  color:#fff; font-family:inherit; font-size:.9rem; outline:none; transition:.2s;
+}
+.newsletter-input::placeholder { color:rgba(255,255,255,.5); }
+.newsletter-input:focus { border-color:rgba(255,255,255,.7); background:rgba(255,255,255,.18); }
+.newsletter-btn {
+  padding:13px 24px; background:var(--sun); color:var(--ink);
+  border:none; border-radius:var(--r99); font-size:.9rem; font-weight:800;
+  transition:.22s; box-shadow:0 4px 16px rgba(251,191,36,.4);
+}
+.newsletter-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(251,191,36,.5); }
+
+/* ============================================================
+   ── FINAL CTA ──
+============================================================ */
+#final-cta {
+  background:linear-gradient(135deg, var(--ink), var(--ink2));
+  padding:5rem 1.75rem; text-align:center;
+}
+#final-cta h2 { font-size:clamp(2rem,3.5vw,3rem); color:#fff; max-width:680px; margin:0 auto 2.5rem; line-height:1.1; }
+.final-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+
+/* ============================================================
+   ── FOOTER ──
+============================================================ */
+footer { background:#060F1C; color:#fff; padding:4.5rem 1.75rem 0; }
+.footer-top { max-width:1300px; margin:0 auto; display:grid; grid-template-columns:1.8fr 1fr 1fr 1fr 1fr; gap:3rem; padding-bottom:3rem; }
+.footer-brand img { height:38px; border-radius:9px; margin-bottom:14px; }
+.footer-brand p { font-size:.875rem; color:rgba(255,255,255,.4); line-height:1.75; max-width:240px; }
+.f-social { display:flex; gap:8px; margin-top:16px; }
+.f-social a {
+  width:36px; height:36px; border-radius:9px;
+  background:rgba(255,255,255,.07); display:flex; align-items:center;
+  justify-content:center; color:rgba(255,255,255,.5); font-size:.85rem; transition:.2s;
+}
+.f-social a:hover { background:var(--blue-d); color:#fff; }
+footer h5 { font-size:.75rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-bottom:1.25rem; }
+footer ul { list-style:none; }
+footer ul li { margin-bottom:9px; }
+footer ul li a { font-size:.875rem; color:rgba(255,255,255,.4); transition:.2s; }
+footer ul li a:hover { color:var(--blue); }
+footer address { font-style:normal; font-size:.875rem; color:rgba(255,255,255,.4); line-height:2.1; }
+.footer-bottom {
+  max-width:1300px; margin:0 auto;
+  padding:1.5rem 0; border-top:1px solid rgba(255,255,255,.07);
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:.78rem; color:rgba(255,255,255,.28); flex-wrap:wrap; gap:.5rem;
+}
+
+/* ============================================================
+   ── RESPONSIVE ──
+============================================================ */
+@media(max-width:1100px) {
+  .footer-top { grid-template-columns:1fr 1fr 1fr; }
+  .pillars-grid { grid-template-columns:1fr 1fr; }
+  .impact-grid { grid-template-columns:1fr 1fr; }
+  .team-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:900px) {
+  .hero-inner { grid-template-columns:1fr; }
+  .hero-right-panel { display:none; }
+  .about-layout { grid-template-columns:1fr; gap:3rem; }
+  .video-main-grid { grid-template-columns:1fr; }
+  .programs-grid { grid-template-columns:1fr; }
+  .blog-grid { grid-template-columns:1fr; }
+  .emg-grid { grid-template-columns:1fr; }
+  .testi-grid { grid-template-columns:1fr; }
+  .folder-grid { grid-template-columns:repeat(2,1fr); }
+  .photo-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:768px) {
+  .nav-links { display:none; }
+  .hamburger-btn { display:block; }
+  .section { padding:4rem 1.25rem; }
+  .pillars-grid { grid-template-columns:1fr 1fr; }
+  .activities-grid { grid-template-columns:1fr; }
+  .impact-grid { grid-template-columns:1fr 1fr; }
+  .team-grid { grid-template-columns:1fr 1fr; }
+  .footer-top { grid-template-columns:1fr; gap:2rem; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+  .form-row { grid-template-columns:1fr; }
+  .hero-stats-row { gap:1.25rem; }
+}
+@media(max-width:480px) {
+  .hero-h1 { font-size:2.8rem; }
+  .folder-grid { grid-template-columns:repeat(2,1fr); }
+  .photo-grid { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#hero" class="nav-brand">
+      <img src="childsphere.jpeg" alt="Childsphere Logo" onerror="this.style.display='none'">
+      <div>
+        <div class="brand-name">Childsphere</div>
+        <div class="brand-tagline">Rights · Wellbeing · Every Child</div>
+      </div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#videos">Videos</a>
+      <a href="#whatwedo">What We Do</a>
+      <a href="#activities">Activities</a>
+      <a href="#impact">Impact</a>
+      <a href="#programs">Programs</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#blog">Stories</a>
+      <a href="#team">Team</a>
+      <a href="#donate">Donate</a>
+      <a href="#emergency" class="nav-emg">🚨 Emergency</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#donate" class="nav-donate"><i class="fa-solid fa-hand-holding-heart"></i> Donate via Sonka</a>
+      <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Open menu">
+        <i class="fa-solid fa-bars" id="hamIcon"></i>
+      </button>
+    </div>
+  </div>
+  <div id="mobileDrawer">
+    <a href="#about" onclick="closeMobile()">About Us</a>
+    <a href="#videos" onclick="closeMobile()">Wellbeing Videos</a>
+    <a href="#whatwedo" onclick="closeMobile()">What We Do</a>
+    <a href="#activities" onclick="closeMobile()">Activities for All Ages</a>
+    <a href="#impact" onclick="closeMobile()">Our Impact</a>
+    <a href="#programs" onclick="closeMobile()">Programs</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#blog" onclick="closeMobile()">Stories &amp; Blog</a>
+    <a href="#team" onclick="closeMobile()">Know Our Team</a>
+    <a href="#donate" onclick="closeMobile()">Donate via Sonka</a>
+    <a href="#emergency" onclick="closeMobile()" class="mob-emg">🚨 Emergency Lines</a>
+    <a href="#donate" onclick="closeMobile()" class="mob-donate">💛 DONATE NOW</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-pattern"></div>
+  <div class="hero-inner">
+    <!-- Left -->
+    <div>
+      <div class="hero-kicker">
+        <span class="hero-pulse"></span>
+        Youth-Led · Zambia · Every Child Matters
+      </div>
+      <h1 class="hero-h1 display">
+        Every child deserves<br>
+        <span class="accent">rights, health</span><br>
+        <span class="accent2">&amp; pure joy</span>
+      </h1>
+      <p class="hero-desc">
+        We are Childsphere — a youth-led movement creating loud, joyful education about children's rights, wellbeing, health, and protection. Videos, activities, emergency support, and community change. Because every single child in Zambia matters, always.
+      </p>
+      <div class="hero-actions">
+        <a href="#videos" class="btn btn-white btn-lg"><i class="fa-solid fa-play-circle"></i> Watch Videos</a>
+        <a href="#activities" class="btn btn-outline-white btn-lg"><i class="fa-solid fa-gamepad"></i> Explore Activities</a>
+        <a href="#emergency" class="btn btn-rose btn-lg">🚨 Need Help?</a>
+      </div>
+      <div class="hero-stats-row">
+        <div class="hero-stat-item"><div class="hs-num">14,820</div><div class="hs-lbl">Children Reached</div></div>
+        <div class="hero-stat-item"><div class="hs-num">92</div><div class="hs-lbl">Wellbeing Sessions</div></div>
+        <div class="hero-stat-item"><div class="hs-num">24</div><div class="hs-lbl">Communities</div></div>
+        <div class="hero-stat-item"><div class="hs-num">1,843</div><div class="hs-lbl">Emergency Calls</div></div>
+      </div>
+    </div>
+    <!-- Right -->
+    <div class="hero-panel hero-right-panel">
+      <div class="hero-img-wrap">
+        <img src="https://picsum.photos/id/1015/700/480" alt="Happy children in Zambia learning about their rights">
+      </div>
+      <div class="hero-vid-preview">
+        <a href="#videos" class="hvp-play"><i class="fa-solid fa-play"></i></a>
+        <div>
+          <div class="hvp-text">Children's Rights — Watch Now</div>
+          <div class="hvp-sub">Latest wellbeing video · 3 min</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════════════════ -->
+<section id="about" class="section">
+  <div class="sec-inner">
+    <div class="about-layout reveal">
+      <div class="about-text">
+        <div class="tag tag-blue"><i class="fa-solid fa-heart-pulse"></i> Our Story</div>
+        <h2 style="font-size:clamp(2rem,3.5vw,2.9rem);margin-top:.6rem">We are <em style="font-style:normal;color:var(--blue)">loud</em> for every child's rights and total wellbeing.</h2>
+        <p>Childsphere is a youth-led movement based in Lusaka, Zambia. Founded in 2024, we create joyful videos and run interactive programs that teach children about ALL aspects of their lives — rights, health, emotions, safety, nutrition, play, and more.</p>
+        <p>We provide 24/7 emergency protection, run community circles, and build safe spaces where every child can grow, speak up, and thrive. Zero entrepreneurship focus. 100% about the child.</p>
+        <div style="display:flex;gap:12px;margin-top:1.75rem;flex-wrap:wrap;">
+          <a href="#programs" class="btn btn-primary">Explore Programs</a>
+          <a href="#team" class="btn btn-dark">Meet the Team</a>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="about-card ac-blue"><div class="ac-icon">⚖️</div><h4>Rights Education</h4><p>Every child learns their rights in a fun, memorable way through videos and games.</p></div>
+        <div class="about-card ac-green"><div class="ac-icon">🧠</div><h4>Holistic Wellbeing</h4><p>Physical health, mental strength, nutrition and emotional safety for every child.</p></div>
+        <div class="about-card ac-amber"><div class="ac-icon">🛡️</div><h4>Real Protection</h4><p>24/7 emergency lines and immediate support when any child needs help.</p></div>
+        <div class="about-card ac-violet"><div class="ac-icon">🌍</div><h4>Community Voice</h4><p>Children lead change in 24 communities across Zambia and growing.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     VIDEOS (with real thumbnails + click to play)
+══════════════════════════════════════════════════════════ -->
+<section id="videos" class="section">
+  <div class="videos-inner container">
+    <div class="videos-head reveal">
+      <div>
+        <div class="tag tag-white"><i class="fa-solid fa-video"></i> Child Wellbeing Videos</div>
+        <h2 style="font-size:clamp(2rem,3.5vw,2.9rem);color:#fff;margin-top:.6rem">Not just rights — <em style="font-style:normal;color:var(--sun)">every part of childhood</em></h2>
+      </div>
+      <p style="max-width:360px;color:rgba(255,255,255,.55);font-size:.95rem;line-height:1.65">Click any video to watch directly. Fun, loud, educational content for every Zambian child.</p>
+    </div>
+
+    <!-- Featured video -->
+    <div class="vid-featured reveal" style="margin-bottom:22px;">
+      <div class="vid-thumb-wrap" id="featThumbWrap" onclick="playVideo('feat','TafvHxXFzUM')">
+        <img class="vid-thumb" src="https://img.youtube.com/vi/TafvHxXFzUM/maxresdefault.jpg" alt="Every Child Has Rights">
+        <div class="vid-play-overlay"><div class="vid-play-btn" style="width:80px;height:80px;font-size:1.8rem"><i class="fa-solid fa-play"></i></div></div>
+      </div>
+      <div class="vid-embed-wrap" id="featEmbed">
+        <iframe id="featIframe" src="" title="Rights video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="vid-body">
+        <div class="vid-chip vc-yellow">⭐ Featured</div>
+        <h4 style="font-size:1.2rem">Every Child Has Rights — Full Lesson</h4>
+        <p>Complete rights education video — what every child in Zambia is entitled to, explained simply, loudly, and joyfully. Perfect for classroom use.</p>
+      </div>
+    </div>
+
+    <div class="video-main-grid reveal">
+      <!-- Video 2 -->
+      <div class="vid-card">
+        <div class="vid-thumb-wrap" onclick="playVideo('v2','6F7ie1Z07aM')">
+          <img class="vid-thumb" src="https://img.youtube.com/vi/6F7ie1Z07aM/hqdefault.jpg" alt="Strong Body, Strong Mind">
+          <div class="vid-play-overlay"><div class="vid-play-btn"><i class="fa-solid fa-play"></i></div></div>
+        </div>
+        <div class="vid-embed-wrap" id="v2Embed">
+          <iframe id="v2Iframe" src="" title="Health video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vid-body"><div class="vid-chip vc-green">Health</div><h4>Strong Body, Strong Mind</h4><p>Nutrition, hygiene and healthy habits every child needs to grow happy and strong.</p></div>
+      </div>
+      <!-- Video 3 -->
+      <div class="vid-card">
+        <div class="vid-thumb-wrap" onclick="playVideo('v3','HHNfaPuoZHM')">
+          <img class="vid-thumb" src="https://img.youtube.com/vi/HHNfaPuoZHM/hqdefault.jpg" alt="Feelings Matter">
+          <div class="vid-play-overlay"><div class="vid-play-btn"><i class="fa-solid fa-play"></i></div></div>
+        </div>
+        <div class="vid-embed-wrap" id="v3Embed">
+          <iframe id="v3Iframe" src="" title="Emotions video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vid-body"><div class="vid-chip vc-pink">Emotions</div><h4>Feelings Matter Too</h4><p>How to understand emotions, talk about feelings, and stay mentally strong every day.</p></div>
+      </div>
+      <!-- Video 4 -->
+      <div class="vid-card">
+        <div class="vid-thumb-wrap" onclick="playVideo('v4','eBGIQ7ZuuiU')">
+          <img class="vid-thumb" src="https://img.youtube.com/vi/eBGIQ7ZuuiU/hqdefault.jpg" alt="Stay Safe Speak Up">
+          <div class="vid-play-overlay"><div class="vid-play-btn"><i class="fa-solid fa-play"></i></div></div>
+        </div>
+        <div class="vid-embed-wrap" id="v4Embed">
+          <iframe id="v4Iframe" src="" title="Safety video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vid-body"><div class="vid-chip vc-red">Safety</div><h4>Stay Safe, Speak Up</h4><p>How to stay safe at home, school and online — and what to do if you need help.</p></div>
+      </div>
+      <!-- Video 5 -->
+      <div class="vid-card">
+        <div class="vid-thumb-wrap" onclick="playVideo('v5','kQ_0KBKFVRk')">
+          <img class="vid-thumb" src="https://img.youtube.com/vi/kQ_0KBKFVRk/hqdefault.jpg" alt="Nutrition for Kids">
+          <div class="vid-play-overlay"><div class="vid-play-btn"><i class="fa-solid fa-play"></i></div></div>
+        </div>
+        <div class="vid-embed-wrap" id="v5Embed">
+          <iframe id="v5Iframe" src="" title="Nutrition video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vid-body"><div class="vid-chip vc-teal">Nutrition</div><h4>Eat Smart, Grow Strong</h4><p>Fun food education — what to eat, why it matters, and how to stay healthy every day.</p></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:3rem" class="reveal">
+      <a href="https://www.youtube.com/results?search_query=child+wellbeing+rights+health+nutrition+mental+health+cartoon+Zambia+UNICEF" target="_blank" class="btn btn-primary btn-lg">Explore 120+ More Videos <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FOUR PILLARS
+══════════════════════════════════════════════════════════ -->
+<section id="whatwedo" class="section">
+  <div class="sec-inner">
+    <div class="sec-head text-center reveal">
+      <div class="tag tag-blue">Our Focus</div>
+      <h2 class="sec-title" style="max-width:560px;margin:0 auto">Four pillars. One child at the <em>centre.</em></h2>
+    </div>
+    <div class="pillars-grid reveal">
+      <div class="pillar-card pc1"><span class="p-icon">⚖️</span><h3>Rights Education</h3><p>Loud, joyful learning about every child's legal and human rights — taught in schools, homes, and communities.</p></div>
+      <div class="pillar-card pc2"><span class="p-icon">🧬</span><h3>Health &amp; Nutrition</h3><p>Physical wellbeing, healthy eating, hygiene and active play for strong bodies and bright minds.</p></div>
+      <div class="pillar-card pc3"><span class="p-icon">🧠</span><h3>Emotional Wellbeing</h3><p>Mental health, self-confidence, friendships, emotional safety — because feelings matter just as much.</p></div>
+      <div class="pillar-card pc4"><span class="p-icon">🛡️</span><h3>Protection &amp; Safety</h3><p>24/7 emergency support, child protection, safe environments — every child deserves to be safe.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     ACTIVITIES FOR ALL AGES
+══════════════════════════════════════════════════════════ -->
+<section id="activities" class="section">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="tag tag-teal"><i class="fa-solid fa-gamepad"></i> Interactive Activities</div>
+      <h2 class="sec-title">Fun activities for <em>every age</em></h2>
+      <p class="sec-sub">Games, quizzes, drawing, storytelling, and learning challenges — tailored for children aged 3 to 24. Click your age group to explore!</p>
+    </div>
+
+    <!-- Age Group Tabs -->
+    <div class="age-tabs reveal" id="ageTabs">
+      <button class="age-tab active" onclick="switchAge('age3to6',this)">🌱 Ages 3–6</button>
+      <button class="age-tab" onclick="switchAge('age7to10',this)">🌟 Ages 7–10</button>
+      <button class="age-tab" onclick="switchAge('age11to14',this)">🚀 Ages 11–14</button>
+      <button class="age-tab" onclick="switchAge('age15to18',this)">💡 Ages 15–18</button>
+      <button class="age-tab" onclick="switchAge('age18plus',this)">🎓 Ages 18–24</button>
+    </div>
+
+    <!-- ── Ages 3–6 ── -->
+    <div class="activities-panel active" id="age3to6">
+      <div class="activities-grid reveal">
+        <!-- Coloring activity -->
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#FEF9C3,#FDE68A)">🎨</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#FEF9C3;color:#92400E">Ages 3–6</span>
+            <h4>Colour My Rights!</h4>
+            <p>A fun digital colouring activity where little ones colour pictures about their rights — education, play, love, and safety.</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 10 min</span><span><i class="fa-solid fa-star"></i> Easy</span><span><i class="fa-solid fa-child"></i> Solo</span></div>
+            <button class="mini-quiz-trigger" onclick="togglePad('pad1')"><i class="fa-solid fa-paintbrush"></i> Start Colouring</button>
+            <div class="color-pad" id="pad1">
+              <div class="color-pad-tools">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <div class="color-swatch selected" style="background:#EF4444" onclick="setPadColor(this,'#EF4444')"></div>
+                  <div class="color-swatch" style="background:#F97316" onclick="setPadColor(this,'#F97316')"></div>
+                  <div class="color-swatch" style="background:#FBBF24" onclick="setPadColor(this,'#FBBF24')"></div>
+                  <div class="color-swatch" style="background:#34D399" onclick="setPadColor(this,'#34D399')"></div>
+                  <div class="color-swatch" style="background:#60A5FA" onclick="setPadColor(this,'#60A5FA')"></div>
+                  <div class="color-swatch" style="background:#A78BFA" onclick="setPadColor(this,'#A78BFA')"></div>
+                  <div class="color-swatch" style="background:#F472B6" onclick="setPadColor(this,'#F472B6')"></div>
+                  <div class="color-swatch" style="background:#000000" onclick="setPadColor(this,'#000000')"></div>
+                </div>
+                <div class="color-pad-btns">
+                  <button class="pad-btn" onclick="clearPad('canvas1')">🗑 Clear</button>
+                  <button class="pad-btn" onclick="savePad('canvas1')">💾 Save</button>
+                </div>
+              </div>
+              <canvas id="canvas1" width="400" height="200" style="cursor:crosshair;max-width:100%;height:200px;background:#fff;"></canvas>
+            </div>
+          </div>
+        </div>
+        <!-- Story time -->
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#ECFDF5,#A7F3D0)">📖</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#ECFDF5;color:#065F46">Ages 3–6</span>
+            <h4>My Story About Me</h4>
+            <p>Tell a short story about yourself! What do you love? What makes you feel safe? What is your favourite right?</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 5 min</span><span><i class="fa-solid fa-star"></i> Easy</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleStoryForm('sf1')"><i class="fa-solid fa-pen"></i> Write My Story</button>
+            <div class="story-form" id="sf1">
+              <textarea placeholder="Type or tell your story here... I am [name] and I feel happiest when..."></textarea>
+              <button class="share-btn" onclick="submitStory('sf1')">Share My Story 🌟</button>
+            </div>
+          </div>
+        </div>
+        <!-- Mini quiz for 3-6 -->
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#EFF6FF,#BFDBFE)">❓</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#EFF6FF;color:#1D4ED8">Ages 3–6</span>
+            <h4>What Is My Right?</h4>
+            <p>A simple picture quiz! Can you match the right to the picture? Education, play, love, or safety?</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 5 min</span><span><i class="fa-solid fa-star"></i> Easy</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleMiniQuiz('mq1')"><i class="fa-solid fa-question-circle"></i> Take the Quiz</button>
+            <div class="mini-quiz-panel" id="mq1">
+              <div class="mq-q">🎒 Every child has the right to go to...?</div>
+              <div class="mq-opts" id="mqOpts1">
+                <button class="mq-opt" onclick="answerMQ('mqOpts1',0,1,'mf1')">Work in a factory</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts1',1,1,'mf1')">School &amp; education</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts1',2,1,'mf1')">Stay home always</button>
+              </div>
+              <div class="mq-feedback" id="mf1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Signup form -->
+      <div class="signup-form reveal">
+        <h3>Sign Your Child Up for Childsphere Activities (Ages 3–6)</h3>
+        <p>Register your little one for our in-person and online programs across Zambia.</p>
+        <form onsubmit="submitSignup(event,'sig1Success')">
+          <div class="form-row">
+            <div class="form-field"><label>Child's Name</label><input type="text" placeholder="Full name" required></div>
+            <div class="form-field"><label>Age</label><input type="number" min="3" max="6" placeholder="3, 4, 5, or 6" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Parent / Guardian Name</label><input type="text" placeholder="Your full name" required></div>
+            <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="+260 ..."></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field form-full"><label>Location / Community</label><input type="text" placeholder="Your area in Zambia" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field form-full"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+          </div>
+          <button type="submit" class="form-submit">Register for Activities 🌟</button>
+        </form>
+        <div class="form-success" id="sig1Success">✅ Thank you! We will contact you soon about upcoming activities in your area.</div>
+      </div>
+    </div>
+
+    <!-- ── Ages 7–10 ── -->
+    <div class="activities-panel" id="age7to10">
+      <div class="activities-grid reveal">
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#FDF4FF,#DDD6FE)">🧩</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#F5F3FF;color:#5B21B6">Ages 7–10</span>
+            <h4>Rights Word Puzzle</h4>
+            <p>Find hidden rights words in the puzzle grid! Education, Safety, Health, Play, Love, Equality — can you find them all?</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 15 min</span><span><i class="fa-solid fa-star"></i> Medium</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleMiniQuiz('mq2')"><i class="fa-solid fa-search"></i> Start Puzzle</button>
+            <div class="mini-quiz-panel" id="mq2">
+              <div class="mq-q">Can you spell out this important right? Unscramble: THEALH</div>
+              <div class="mq-opts" id="mqOpts2">
+                <button class="mq-opt" onclick="answerMQ('mqOpts2',0,2,'mf2')">TEHHAL</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts2',1,2,'mf2')">HEALTH</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts2',2,2,'mf2')">LAHETH</button>
+              </div>
+              <div class="mq-feedback" id="mf2"></div>
+            </div>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#ECFDF5,#6EE7B7)">🌱</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#ECFDF5;color:#065F46">Ages 7–10</span>
+            <h4>Design My Dream School</h4>
+            <p>Draw and describe your perfect school — where every child is safe, fed, respected, and happy! Use the drawing pad.</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 20 min</span><span><i class="fa-solid fa-star"></i> Creative</span></div>
+            <button class="mini-quiz-trigger" onclick="togglePad('pad2')"><i class="fa-solid fa-paintbrush"></i> Draw My School</button>
+            <div class="color-pad" id="pad2">
+              <div class="color-pad-tools">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <div class="color-swatch selected" style="background:#EF4444" onclick="setPadColor(this,'#EF4444')"></div>
+                  <div class="color-swatch" style="background:#FBBF24" onclick="setPadColor(this,'#FBBF24')"></div>
+                  <div class="color-swatch" style="background:#34D399" onclick="setPadColor(this,'#34D399')"></div>
+                  <div class="color-swatch" style="background:#60A5FA" onclick="setPadColor(this,'#60A5FA')"></div>
+                  <div class="color-swatch" style="background:#A78BFA" onclick="setPadColor(this,'#A78BFA')"></div>
+                  <div class="color-swatch" style="background:#000000" onclick="setPadColor(this,'#000000')"></div>
+                </div>
+                <div class="color-pad-btns">
+                  <button class="pad-btn" onclick="clearPad('canvas2')">🗑 Clear</button>
+                  <button class="pad-btn" onclick="savePad('canvas2')">💾 Save</button>
+                </div>
+              </div>
+              <canvas id="canvas2" width="400" height="200" style="cursor:crosshair;max-width:100%;height:200px;background:#fff;"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#FFF7ED,#FED7AA)">🎯</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#FFF7ED;color:#9A3412">Ages 7–10</span>
+            <h4>My Rights Champion Quiz</h4>
+            <p>Test what you know about children's rights! Can you score 5 out of 5 and become a Rights Champion?</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 10 min</span><span><i class="fa-solid fa-star"></i> Medium</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleMiniQuiz('mq3')"><i class="fa-solid fa-trophy"></i> Take the Champion Quiz</button>
+            <div class="mini-quiz-panel" id="mq3">
+              <div class="mq-q">🏫 What age should all children start school?</div>
+              <div class="mq-opts" id="mqOpts3">
+                <button class="mq-opt" onclick="answerMQ('mqOpts3',0,2,'mf3')">When they feel ready</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts3',1,2,'mf3')">As early as possible, it is their right</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts3',2,2,'mf3')">Only if parents can pay</button>
+              </div>
+              <div class="mq-feedback" id="mf3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="signup-form reveal">
+        <h3>Join Childsphere Activities — Ages 7–10</h3>
+        <p>Sign up for our Rights Champion circles, storytelling workshops, and fun competitions.</p>
+        <form onsubmit="submitSignup(event,'sig2Success')">
+          <div class="form-row">
+            <div class="form-field"><label>Child's Name</label><input type="text" placeholder="Full name" required></div>
+            <div class="form-field"><label>Age</label><input type="number" min="7" max="10" placeholder="7–10" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>School Name</label><input type="text" placeholder="Your school"></div>
+            <div class="form-field"><label>Parent Phone</label><input type="tel" placeholder="+260 ..."></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field form-full"><label>What activity interests you most?</label>
+              <select><option>Quiz competitions</option><option>Drawing challenges</option><option>Story writing</option><option>Rights circles</option></select>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Register Now 🏆</button>
+        </form>
+        <div class="form-success" id="sig2Success">✅ Registered! Look out for our message about upcoming activities near you.</div>
+      </div>
+    </div>
+
+    <!-- ── Ages 11–14 ── -->
+    <div class="activities-panel" id="age11to14">
+      <div class="activities-grid reveal">
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#EFF6FF,#93C5FD)">🧑‍⚖️</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#EFF6FF;color:#1E40AF">Ages 11–14</span>
+            <h4>Rights vs Wrongs: Debate It!</h4>
+            <p>Read a real situation. Decide if a child's rights are being respected or violated. Share your verdict and reasoning!</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 20 min</span><span><i class="fa-solid fa-star"></i> Challenging</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleMiniQuiz('mq4')"><i class="fa-solid fa-gavel"></i> Start the Debate</button>
+            <div class="mini-quiz-panel" id="mq4">
+              <div class="mq-q">📌 Situation: A 12-year-old girl is not allowed to attend school because she must help at home. Is her right being violated?</div>
+              <div class="mq-opts" id="mqOpts4">
+                <button class="mq-opt" onclick="answerMQ('mqOpts4',0,1,'mf4')">No, family rules are more important</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts4',1,1,'mf4')">Yes — education is her fundamental right</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts4',2,1,'mf4')">It depends on the family</button>
+              </div>
+              <div class="mq-feedback" id="mf4"></div>
+            </div>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#FDF4FF,#C4B5FD)">✍️</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#F5F3FF;color:#5B21B6">Ages 11–14</span>
+            <h4>Write Your Rights Letter</h4>
+            <p>Write a short letter to a decision-maker in Zambia about ONE right you want improved for children in your community.</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 25 min</span><span><i class="fa-solid fa-star"></i> Advanced</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleStoryForm('sf2')"><i class="fa-solid fa-envelope"></i> Write the Letter</button>
+            <div class="story-form" id="sf2">
+              <textarea placeholder="Dear [Decision-maker],&#10;I am writing about the right to [...]&#10;In my community, I have noticed [...]&#10;I believe we need [...]&#10;Thank you,&#10;[Your name]" style="min-height:120px"></textarea>
+              <button class="share-btn" onclick="submitStory('sf2')">Submit My Letter 📬</button>
+            </div>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#ECFDF5,#6EE7B7)">🎙️</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#ECFDF5;color:#065F46">Ages 11–14</span>
+            <h4>Become a Rights Reporter</h4>
+            <p>Investigate a children's rights issue in your community. Write a mini news report and share it with Childsphere!</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 30 min</span><span><i class="fa-solid fa-users"></i> Group OK</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleStoryForm('sf3')"><i class="fa-solid fa-newspaper"></i> Write My Report</button>
+            <div class="story-form" id="sf3">
+              <textarea placeholder="My Rights Report&#10;Title: [...]&#10;What I observed: [...]&#10;Who was affected: [...]&#10;What should change: [...]"></textarea>
+              <button class="share-btn" onclick="submitStory('sf3')">Submit Report 📰</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="signup-form reveal">
+        <h3>Join the Youth Rights League — Ages 11–14</h3>
+        <p>Debate clubs, rights reporting, drama competitions, and community action projects.</p>
+        <form onsubmit="submitSignup(event,'sig3Success')">
+          <div class="form-row">
+            <div class="form-field"><label>Full Name</label><input type="text" required></div>
+            <div class="form-field"><label>Age</label><input type="number" min="11" max="14" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>School</label><input type="text" required></div>
+            <div class="form-field"><label>Phone / WhatsApp</label><input type="tel"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field form-full"><label>Which activity interests you?</label>
+              <select><option>Debate club</option><option>Rights reporting</option><option>Drama / performance</option><option>Community action</option></select>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Join the League ⚖️</button>
+        </form>
+        <div class="form-success" id="sig3Success">✅ Welcome to the Youth Rights League! We'll be in touch shortly.</div>
+      </div>
+    </div>
+
+    <!-- ── Ages 15–18 ── -->
+    <div class="activities-panel" id="age15to18">
+      <div class="activities-grid reveal">
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#FFF7ED,#FB923C)">📊</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#FFF7ED;color:#9A3412">Ages 15–18</span>
+            <h4>Community Rights Audit</h4>
+            <p>Survey your school or neighbourhood. How many of the 54 UN child rights are being fulfilled? Present your findings!</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 1–2 hrs</span><span><i class="fa-solid fa-users"></i> Team project</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleMiniQuiz('mq5')"><i class="fa-solid fa-clipboard-list"></i> Start the Audit Quiz</button>
+            <div class="mini-quiz-panel" id="mq5">
+              <div class="mq-q">🌍 How many rights are listed in the UN Convention on the Rights of the Child?</div>
+              <div class="mq-opts" id="mqOpts5">
+                <button class="mq-opt" onclick="answerMQ('mqOpts5',0,1,'mf5')">30 rights</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts5',1,1,'mf5')">54 articles (rights)</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts5',2,1,'mf5')">10 rights</button>
+              </div>
+              <div class="mq-feedback" id="mf5"></div>
+            </div>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#EFF6FF,#38BDF8)">🎬</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#EFF6FF;color:#0369A1">Ages 15–18</span>
+            <h4>Make a Rights Video</h4>
+            <p>Create a short video about a children's rights issue in your community. Submit it to Childsphere for a chance to be featured!</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> Flexible</span><span><i class="fa-solid fa-film"></i> Creative</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleStoryForm('sf4')"><i class="fa-solid fa-video"></i> Submit Your Video</button>
+            <div class="story-form" id="sf4">
+              <textarea placeholder="Describe your video idea or paste a YouTube/TikTok link here...&#10;Title: [...]&#10;Theme: [...]&#10;Link (if uploaded): [...]"></textarea>
+              <button class="share-btn" onclick="submitStory('sf4')">Submit Video Idea 🎬</button>
+            </div>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#F0FDF4,#86EFAC)">🧑‍💼</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#F0FDF4;color:#14532D">Ages 15–18</span>
+            <h4>Peer Rights Educator</h4>
+            <p>Train to become a peer educator. Teach younger children their rights using fun methods. Get your Childsphere certificate!</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 4 sessions</span><span><i class="fa-solid fa-certificate"></i> Certificate</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleMiniQuiz('mq6')"><i class="fa-solid fa-chalkboard-teacher"></i> Start Peer Educator Test</button>
+            <div class="mini-quiz-panel" id="mq6">
+              <div class="mq-q">📚 To be a good peer educator, you must first:</div>
+              <div class="mq-opts" id="mqOpts6">
+                <button class="mq-opt" onclick="answerMQ('mqOpts6',0,1,'mf6')">Know all the rules</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts6',1,1,'mf6')">Listen, understand, and respect each child</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts6',2,1,'mf6')">Be older than everyone</button>
+              </div>
+              <div class="mq-feedback" id="mf6"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="signup-form reveal">
+        <h3>Apply to be a Peer Rights Educator — Ages 15–18</h3>
+        <p>Join our training program, earn your certificate, and make a real difference for younger children.</p>
+        <form onsubmit="submitSignup(event,'sig4Success')">
+          <div class="form-row">
+            <div class="form-field"><label>Full Name</label><input type="text" required></div>
+            <div class="form-field"><label>Age</label><input type="number" min="15" max="18" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>School / Institution</label><input type="text"></div>
+            <div class="form-field"><label>WhatsApp Number</label><input type="tel" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field form-full"><label>Why do you want to be a Peer Educator?</label>
+              <textarea placeholder="Tell us in 2–3 sentences..." style="resize:vertical;min-height:70px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);font-family:inherit;font-size:.9rem;outline:none;"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Apply Now 🎓</button>
+        </form>
+        <div class="form-success" id="sig4Success">✅ Application received! Our team will review and contact you within 3 days.</div>
+      </div>
+    </div>
+
+    <!-- ── Ages 18–24 ── -->
+    <div class="activities-panel" id="age18plus">
+      <div class="activities-grid reveal">
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#F5F3FF,#DDD6FE)">🧑‍🏫</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#F5F3FF;color:#5B21B6">Ages 18–24</span>
+            <h4>Volunteer Facilitator</h4>
+            <p>Lead wellbeing sessions for children in schools and communities. Receive full training from Childsphere.</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> Ongoing</span><span><i class="fa-solid fa-certificate"></i> Certified</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleMiniQuiz('mq7')"><i class="fa-solid fa-hands-helping"></i> Facilitator Quiz</button>
+            <div class="mini-quiz-panel" id="mq7">
+              <div class="mq-q">🤝 Which of the following is most important when facilitating a child wellbeing session?</div>
+              <div class="mq-opts" id="mqOpts7">
+                <button class="mq-opt" onclick="answerMQ('mqOpts7',0,2,'mf7')">Talking as much as possible</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts7',1,2,'mf7')">Finishing quickly</button>
+                <button class="mq-opt" onclick="answerMQ('mqOpts7',2,2,'mf7')">Creating a safe, inclusive space for all voices</button>
+              </div>
+              <div class="mq-feedback" id="mf7"></div>
+            </div>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#ECFDF5,#34D399)">📝</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#ECFDF5;color:#065F46">Ages 18–24</span>
+            <h4>Childsphere Content Creator</h4>
+            <p>Create blogs, social media content, or short videos about children's rights and wellbeing for our platforms.</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> Flexible</span><span><i class="fa-solid fa-pen"></i> Creative</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleStoryForm('sf5')"><i class="fa-solid fa-edit"></i> Pitch Your Idea</button>
+            <div class="story-form" id="sf5">
+              <textarea placeholder="What content would you like to create for Childsphere?&#10;Topic: [...]&#10;Format (blog/video/graphic): [...]&#10;Why this matters: [...]"></textarea>
+              <button class="share-btn" onclick="submitStory('sf5')">Submit Pitch 🚀</button>
+            </div>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="activity-card-color" style="background:linear-gradient(135deg,#FFF7ED,#FBBF24)">🏛️</div>
+          <div class="activity-body">
+            <span class="activity-age-badge" style="background:#FFF7ED;color:#92400E">Ages 18–24</span>
+            <h4>Community Advocacy Project</h4>
+            <p>Design a local campaign that promotes children's rights in your community. Submit your plan and get Childsphere support!</p>
+            <div class="activity-meta"><span><i class="fa-solid fa-clock"></i> 2 weeks</span><span><i class="fa-solid fa-users"></i> Team</span></div>
+            <button class="mini-quiz-trigger" onclick="toggleStoryForm('sf6')"><i class="fa-solid fa-bullhorn"></i> Submit Advocacy Plan</button>
+            <div class="story-form" id="sf6">
+              <textarea placeholder="My Advocacy Plan&#10;Community/Area: [...]&#10;Issue I want to address: [...]&#10;My campaign idea: [...]&#10;Resources I need: [...]"></textarea>
+              <button class="share-btn" onclick="submitStory('sf6')">Submit Plan 📋</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="signup-form reveal">
+        <h3>Join the Childsphere Youth Corps — Ages 18–24</h3>
+        <p>Become a facilitator, content creator, or community advocate. Lead real change for children across Zambia.</p>
+        <form onsubmit="submitSignup(event,'sig5Success')">
+          <div class="form-row">
+            <div class="form-field"><label>Full Name</label><input type="text" required></div>
+            <div class="form-field"><label>Age</label><input type="number" min="18" max="24" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Email Address</label><input type="email" required></div>
+            <div class="form-field"><label>WhatsApp Number</label><input type="tel" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Province / District</label><input type="text" required></div>
+            <div class="form-field"><label>I want to join as a</label>
+              <select><option>Volunteer Facilitator</option><option>Content Creator</option><option>Community Advocate</option><option>All of the above</option></select>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Join the Youth Corps 🌟</button>
+        </form>
+        <div class="form-success" id="sig5Success">✅ You're in! Welcome to the Childsphere Youth Corps. We'll be in touch very soon.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     IMPACT
+══════════════════════════════════════════════════════════ -->
+<section id="impact" class="section">
+  <div class="sec-inner">
+    <h2 class="impact-title reveal">Real impact. <em style="font-style:normal;color:var(--sun)">Loud change.</em></h2>
+    <div class="impact-grid reveal">
+      <div class="impact-card"><span class="i-number" id="stat1">0</span><div class="i-label">Children taught their full rights</div></div>
+      <div class="impact-card"><span class="i-number" id="stat2">0</span><div class="i-label">Wellbeing video views</div></div>
+      <div class="impact-card"><span class="i-number" id="stat3">0</span><div class="i-label">Emergency calls answered</div></div>
+      <div class="impact-card"><span class="i-number" id="stat4">0</span><div class="i-label">Happy healthy children</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PROGRAMS
+══════════════════════════════════════════════════════════ -->
+<section id="programs" class="section">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="tag tag-teal">Current Programs</div>
+      <h2 class="sec-title">Where wellbeing and <em>rights come alive</em></h2>
+    </div>
+    <div class="programs-grid reveal">
+      <div class="program-card">
+        <div class="cover"><img src="https://picsum.photos/id/1005/800/420" alt="Rights workshops"></div>
+        <div class="program-body">
+          <span class="program-chip" style="background:#DBEAFE;color:#1D4ED8">Rights</span>
+          <h4>Rights in Every School</h4>
+          <p>Weekly joyful sessions teaching children their complete set of rights using songs, games and stories.</p>
+          <a href="#activities" class="prog-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="program-card">
+        <div class="cover"><img src="https://picsum.photos/id/1016/800/420" alt="Wellbeing circles"></div>
+        <div class="program-body">
+          <span class="program-chip" style="background:#D1FAE5;color:#065F46">Wellbeing</span>
+          <h4>Emotional Safety Circles</h4>
+          <p>Safe spaces where children talk about feelings, learn coping tools and build mental strength together.</p>
+          <a href="#activities" class="prog-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="program-card">
+        <div class="cover"><img src="https://picsum.photos/id/133/800/420" alt="Health clubs"></div>
+        <div class="program-body">
+          <span class="program-chip" style="background:#FFEDD5;color:#9A3412">Health</span>
+          <h4>Healthy Kids Clubs</h4>
+          <p>Nutrition education, cooking demos, sports and hygiene workshops for strong bodies and bright minds.</p>
+          <a href="#activities" class="prog-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     GALLERY (with real folder navigation)
+══════════════════════════════════════════════════════════ -->
+<section id="gallery" class="section">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="tag tag-blue">Gallery</div>
+      <h2 class="sec-title">Moments from <em>the field</em></h2>
+      <p class="sec-sub">Browse our gallery folders. Click any folder to open it and view all photos inside.</p>
+    </div>
+
+    <!-- FOLDERS VIEW -->
+    <div class="gallery-folders-view" id="galleryFolders">
+      <div class="folder-grid reveal">
+        <div class="folder-item" onclick="openFolder('rights')">
+          <div class="folder-cover">
+            <img src="https://picsum.photos/id/1005/400/400" alt="Rights Education folder">
+            <div class="folder-cover-overlay"><span style="color:#fff;font-size:.8rem;font-weight:700">Rights Education</span></div>
+          </div>
+          <div class="folder-info">
+            <div class="folder-name">⚖️ Rights Education</div>
+            <div class="folder-count">8 photos</div>
+          </div>
+        </div>
+        <div class="folder-item" onclick="openFolder('health')">
+          <div class="folder-cover">
+            <img src="https://picsum.photos/id/1016/400/400" alt="Health folder">
+            <div class="folder-cover-overlay"><span style="color:#fff;font-size:.8rem;font-weight:700">Health &amp; Nutrition</span></div>
+          </div>
+          <div class="folder-info">
+            <div class="folder-name">🥗 Health &amp; Nutrition</div>
+            <div class="folder-count">6 photos</div>
+          </div>
+        </div>
+        <div class="folder-item" onclick="openFolder('wellbeing')">
+          <div class="folder-cover">
+            <img src="https://picsum.photos/id/133/400/400" alt="Wellbeing folder">
+            <div class="folder-cover-overlay"><span style="color:#fff;font-size:.8rem;font-weight:700">Emotional Wellbeing</span></div>
+          </div>
+          <div class="folder-info">
+            <div class="folder-name">🧠 Emotional Wellbeing</div>
+            <div class="folder-count">7 photos</div>
+          </div>
+        </div>
+        <div class="folder-item" onclick="openFolder('safety')">
+          <div class="folder-cover">
+            <img src="https://picsum.photos/id/201/400/400" alt="Safety folder">
+            <div class="folder-cover-overlay"><span style="color:#fff;font-size:.8rem;font-weight:700">Protection &amp; Safety</span></div>
+          </div>
+          <div class="folder-info">
+            <div class="folder-name">🛡️ Protection &amp; Safety</div>
+            <div class="folder-count">5 photos</div>
+          </div>
+        </div>
+        <div class="folder-item" onclick="openFolder('community')">
+          <div class="folder-cover">
+            <img src="https://picsum.photos/id/1009/400/400" alt="Community folder">
+            <div class="folder-cover-overlay"><span style="color:#fff;font-size:.8rem;font-weight:700">Community Events</span></div>
+          </div>
+          <div class="folder-info">
+            <div class="folder-name">🌍 Community Events</div>
+            <div class="folder-count">9 photos</div>
+          </div>
+        </div>
+        <div class="folder-item" onclick="openFolder('team')">
+          <div class="folder-cover">
+            <img src="https://picsum.photos/id/106/400/400" alt="Team folder">
+            <div class="folder-cover-overlay"><span style="color:#fff;font-size:.8rem;font-weight:700">Our Team</span></div>
+          </div>
+          <div class="folder-info">
+            <div class="folder-name">👥 Our Team</div>
+            <div class="folder-count">4 photos</div>
+          </div>
+        </div>
+        <div class="folder-item" onclick="openFolder('activities')">
+          <div class="folder-cover">
+            <img src="https://picsum.photos/id/160/400/400" alt="Activities folder">
+            <div class="folder-cover-overlay"><span style="color:#fff;font-size:.8rem;font-weight:700">Activities</span></div>
+          </div>
+          <div class="folder-info">
+            <div class="folder-name">🎨 Activities &amp; Games</div>
+            <div class="folder-count">10 photos</div>
+          </div>
+        </div>
+        <div class="folder-item" onclick="openFolder('emergency')">
+          <div class="folder-cover">
+            <img src="https://picsum.photos/id/180/400/400" alt="Emergency folder">
+            <div class="folder-cover-overlay"><span style="color:#fff;font-size:.8rem;font-weight:700">Emergency Outreach</span></div>
+          </div>
+          <div class="folder-info">
+            <div class="folder-name">🚨 Emergency Outreach</div>
+            <div class="folder-count">5 photos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOLDER CONTENTS VIEW -->
+    <div class="gallery-folder-view" id="folderContents">
+      <button class="folder-back-btn" onclick="closeFolder()"><i class="fa-solid fa-arrow-left"></i> Back to All Folders</button>
+      <h3 id="folderTitle" style="font-size:1.4rem;font-weight:800;margin-bottom:1.5rem;"></h3>
+      <div class="photo-grid" id="photoGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()"><i class="fa-solid fa-times"></i></button>
+  <button class="lb-nav lb-prev" onclick="event.stopPropagation();lbNav(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="lb-nav lb-next" onclick="event.stopPropagation();lbNav(1)"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     DONATE (SONKA with live display)
+══════════════════════════════════════════════════════════ -->
+<section id="donate" class="section">
+  <div class="sec-inner">
+    <div class="sonka-hero reveal">
+      <div class="sonka-inner">
+        <div class="sonka-live-badge"><span class="live-dot"></span> Live from Sonka · Real-time tracking</div>
+        <h2 class="sonka-title">Help us protect &amp; uplift<br>every child in Zambia</h2>
+        <p class="sonka-sub">Your donation via Sonka goes directly to rights videos, wellbeing sessions, emergency lines and community programs. Every Kwacha is tracked live.</p>
+
+        <!-- Sonka Display Panel -->
+        <div class="sonka-display">
+          <div class="sonka-header">
+            <div class="sonka-logo">S</div>
+            <div>
+              <div class="sonka-brand-name">Sonka Payments · Childsphere</div>
+              <div class="sonka-brand-url">sonka.zm/donate/childsphere</div>
+            </div>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:6px;background:#ECFDF5;color:#065F46;padding:4px 12px;border-radius:99px;font-size:.72rem;font-weight:800;">
+              <span style="width:7px;height:7px;background:#34D399;border-radius:50%;display:inline-block;"></span> LIVE
+            </div>
+          </div>
+          <div class="sonka-amount-display" id="liveAmount">K 312,840</div>
+          <div class="sonka-goal-text">raised of K 500,000 monthly goal</div>
+          <div class="sonka-progress-track">
+            <div class="sonka-progress-bar" id="sonkaBar" style="width:0%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:6px;font-weight:600;">
+            <span id="sonkaPct">62.6% funded</span>
+            <span>K 187,160 remaining</span>
+          </div>
+          <div class="sonka-donors-row">
+            <span><i class="fa-solid fa-users"></i> 847 donors this month</span>
+            <span><i class="fa-solid fa-clock"></i> Last donation: 4 min ago</span>
+          </div>
+        </div>
+
+        <!-- Quick amount selection -->
+        <div class="custom-amount-row" id="amountRow">
+          <button class="amount-btn" onclick="selectAmount(this,'50')">K50</button>
+          <button class="amount-btn sel" onclick="selectAmount(this,'100')">K100</button>
+          <button class="amount-btn" onclick="selectAmount(this,'250')">K250</button>
+          <button class="amount-btn" onclick="selectAmount(this,'500')">K500</button>
+          <input class="amount-custom" id="customAmtInput" type="number" placeholder="Custom (K)" min="10">
+        </div>
+
+        <div style="margin-top:1.5rem">
+          <a href="https://sonka.zm/donate/childsphere" target="_blank" class="btn-sonka">
+            <i class="fa-solid fa-hand-holding-heart" style="font-size:1.2rem"></i>
+            Donate Securely via Sonka
+          </a>
+        </div>
+        <div class="sonka-trust">
+          <span>🔒 100% secure</span>
+          <span>📲 Instant receipt via Sonka</span>
+          <span>📈 Live tracking dashboard</span>
+          <span>🇿🇲 Kwacha payments accepted</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     EMERGENCY
+══════════════════════════════════════════════════════════ -->
+<section id="emergency" class="section">
+  <div class="sec-inner">
+    <div class="tag tag-rose" style="display:block;text-align:center;width:fit-content;margin:0 auto 1rem">🚨 24/7 Emergency Lines</div>
+    <h2 class="emg-title reveal">No child is ever alone.</h2>
+    <p class="emg-sub reveal">Free · Confidential · Immediate help for rights violations, abuse, health crises, or any emergency in Zambia.</p>
+    <div class="emg-grid reveal">
+      <a href="tel:116" class="emg-card red">
+        <div class="emg-icon-big">📞</div>
+        <div><div class="emg-num">116</div><div class="emg-name">Childline Zambia</div><div class="emg-desc">Abuse · Bullying · Rights violations · Immediate response</div></div>
+      </a>
+      <a href="tel:933" class="emg-card cyan">
+        <div class="emg-icon-big">📞</div>
+        <div><div class="emg-num">933</div><div class="emg-name">Lifeline Zambia</div><div class="emg-desc">Counselling · Mental health · Wellbeing support</div></div>
+      </a>
+    </div>
+    <p class="police-note reveal">Police Emergency: <strong>991 or 999</strong> · You are believed. You are supported. You matter.</p>
+    <p class="crisis-note reveal">You are NEVER alone. Call now. 💙</p>
+
+    <!-- Reach out form -->
+    <div class="emg-form-section reveal">
+      <h3>📬 Can't call? Send a message to our support team</h3>
+      <p>Our team will respond within 1 hour during working hours. For immediate emergencies, please always call 116 or 933 first.</p>
+      <form onsubmit="submitSignup(event,'emgFormSuccess')">
+        <div class="form-row">
+          <div class="form-field"><label>Your Name (optional)</label><input type="text" placeholder="Anonymous is OK"></div>
+          <div class="form-field"><label>Your Age (optional)</label><input type="number" min="1" max="100" placeholder="e.g. 14"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field form-full"><label>Contact (WhatsApp / phone / email)</label><input type="text" placeholder="How can we reach you?" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field form-full"><label>What do you need help with?</label>
+            <textarea placeholder="Tell us what is happening. We are here. We believe you." style="resize:vertical;min-height:80px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);font-family:inherit;font-size:.9rem;outline:none;" required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-rose">Send Message 💙</button>
+      </form>
+      <div class="form-success" id="emgFormSuccess" style="margin-top:1rem">✅ Message received. Our team will reach out to you very soon. Remember: for urgent emergencies, call 116 or 933 now.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TEAM
+══════════════════════════════════════════════════════════ -->
+<section id="team" class="section">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="tag tag-violet"><i class="fa-solid fa-users"></i> Know Our Team</div>
+      <h2 class="sec-title">The people behind <em>every child's smile</em></h2>
+      <p class="sec-sub">A passionate, youth-led team committed to making every child in Zambia feel safe, heard, and empowered.</p>
+    </div>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div class="team-img-placeholder" style="background:linear-gradient(135deg,#EFF6FF,#BFDBFE)">👩‍💼</div>
+          <div class="team-overlay"><div class="team-social"><a href="#"><i class="fa-brands fa-linkedin"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a></div></div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Mwansa Chilufya</div>
+          <div class="team-role">Founder &amp; Executive Director</div>
+          <p class="team-bio">Youth rights champion with 5+ years in child advocacy. Passionate about making rights education loud and accessible for every Zambian child.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div class="team-img-placeholder" style="background:linear-gradient(135deg,#ECFDF5,#A7F3D0)">👨‍💻</div>
+          <div class="team-overlay"><div class="team-social"><a href="#"><i class="fa-brands fa-linkedin"></i></a><a href="#"><i class="fa-brands fa-twitter"></i></a></div></div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Chanda Mutale</div>
+          <div class="team-role">Head of Programs</div>
+          <p class="team-bio">Child psychologist and wellbeing specialist. Designs and delivers Childsphere's emotional safety and mental health programs.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div class="team-img-placeholder" style="background:linear-gradient(135deg,#FFF7ED,#FED7AA)">👩‍🎨</div>
+          <div class="team-overlay"><div class="team-social"><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-tiktok"></i></a></div></div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Bwalya Tembo</div>
+          <div class="team-role">Creative Director</div>
+          <p class="team-bio">Produces all Childsphere's videos, graphics, and educational materials. Believes great design can change a child's life.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div class="team-img-placeholder" style="background:linear-gradient(135deg,#F5F3FF,#DDD6FE)">👨‍⚕️</div>
+          <div class="team-overlay"><div class="team-social"><a href="#"><i class="fa-brands fa-linkedin"></i></a></div></div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Mulenga Phiri</div>
+          <div class="team-role">Community Outreach Lead</div>
+          <p class="team-bio">Connects Childsphere with 24 communities across Zambia. Former teacher who believes every child deserves a loud advocate.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team upload/join form -->
+    <div class="team-upload-section reveal">
+      <h3>📸 Add a Team Member Profile</h3>
+      <p>Upload a photo and details for a new team member. Photos appear on the website after admin approval.</p>
+      <form onsubmit="submitSignup(event,'teamUploadSuccess')">
+        <div class="form-row" style="max-width:600px;margin:0 auto">
+          <div class="form-field"><label>Full Name</label><input type="text" required></div>
+          <div class="form-field"><label>Role / Title</label><input type="text" required></div>
+        </div>
+        <div class="form-row" style="max-width:600px;margin:0 auto">
+          <div class="form-field form-full"><label>Short Bio (2–3 sentences)</label>
+            <textarea placeholder="Tell us about this team member..." style="resize:vertical;min-height:70px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);font-family:inherit;font-size:.9rem;outline:none;width:100%;"></textarea>
+          </div>
+        </div>
+        <div style="max-width:600px;margin:0 auto">
+          <div class="upload-zone" onclick="this.querySelector('input').click()">
+            <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <p>Click to upload profile photo (JPG, PNG — max 5MB)</p>
+            <input type="file" accept="image/*" style="display:none">
+          </div>
+          <button type="submit" class="form-submit">Submit Profile ✅</button>
+        </div>
+      </form>
+      <div class="form-success" id="teamUploadSuccess">✅ Profile submitted for review. It will appear on the site after approval.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     BLOG / STORIES
+══════════════════════════════════════════════════════════ -->
+<section id="blog" class="section">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="tag tag-amber"><i class="fa-solid fa-newspaper"></i> Stories &amp; Blog</div>
+      <h2 class="sec-title">Real stories. <em>Loud voices.</em></h2>
+      <p class="sec-sub">Read stories from children, families, and community members across Zambia. Every voice matters.</p>
+    </div>
+    <div class="blog-grid reveal">
+      <!-- Featured -->
+      <div class="blog-featured">
+        <div class="cover">
+          <img src="https://picsum.photos/id/1003/800/500" alt="Featured story">
+        </div>
+        <div class="blog-featured-body">
+          <span class="blog-cat" style="background:#DBEAFE;color:#1D4ED8">Rights Education</span>
+          <h3>"I Finally Understood My Rights" — Chisanga's Story</h3>
+          <p>At just 12 years old, Chisanga from Ndola discovered the Childsphere videos at her school. For the first time, she understood that she had the right to be heard, to be safe, and to get an education — no matter what. Here is her story in her own words.</p>
+          <div class="blog-meta">
+            <span><i class="fa-regular fa-calendar"></i> March 2026</span>
+            <span><i class="fa-regular fa-clock"></i> 4 min read</span>
+            <span><i class="fa-solid fa-map-marker-alt"></i> Ndola</span>
+          </div>
+        </div>
+      </div>
+      <!-- Sidebar -->
+      <div class="blog-sidebar">
+        <div class="blog-mini">
+          <div class="blog-mini-img-placeholder" style="background:#FEF3C7">🏫</div>
+          <div>
+            <h4>A School That Changed Everything</h4>
+            <div class="blog-mini-meta"><i class="fa-regular fa-calendar"></i> Feb 2026 · 3 min read</div>
+          </div>
+        </div>
+        <div class="blog-mini">
+          <div class="blog-mini-img-placeholder" style="background:#ECFDF5">🤝</div>
+          <div>
+            <h4>Mwansa on Why Youth Must Lead</h4>
+            <div class="blog-mini-meta"><i class="fa-regular fa-calendar"></i> Jan 2026 · 5 min read</div>
+          </div>
+        </div>
+        <div class="blog-mini">
+          <div class="blog-mini-img-placeholder" style="background:#FFF1F2">📞</div>
+          <div>
+            <h4>How 116 Saved My Life</h4>
+            <div class="blog-mini-meta"><i class="fa-regular fa-calendar"></i> Dec 2025 · 6 min read · Anonymous</div>
+          </div>
+        </div>
+        <div class="blog-mini">
+          <div class="blog-mini-img-placeholder" style="background:#F5F3FF">🌱</div>
+          <div>
+            <h4>Growing Up Safe in Lusaka</h4>
+            <div class="blog-mini-meta"><i class="fa-regular fa-calendar"></i> Nov 2025 · 4 min read</div>
+          </div>
+        </div>
+        <div class="blog-mini">
+          <div class="blog-mini-img-placeholder" style="background:#EFF6FF">🎥</div>
+          <div>
+            <h4>Behind the Scenes of Our Videos</h4>
+            <div class="blog-mini-meta"><i class="fa-regular fa-calendar"></i> Oct 2025 · 3 min read</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story submission form -->
+    <div class="story-submit-section reveal">
+      <h3>📝 Share Your Story with Childsphere</h3>
+      <p>Has Childsphere made a difference for you or a child you know? Share your story — it could inspire thousands of others. All stories are reviewed before publishing. Anonymous submissions are welcome.</p>
+      <form onsubmit="submitSignup(event,'storySuccess')">
+        <div class="form-row">
+          <div class="form-field"><label>Your Name (optional)</label><input type="text" placeholder="Can be 'Anonymous'"></div>
+          <div class="form-field"><label>Your Age</label><input type="number" placeholder="e.g. 15" min="3" max="100"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>Location</label><input type="text" placeholder="City / Community in Zambia"></div>
+          <div class="form-field"><label>Story Category</label>
+            <select><option>Rights Education</option><option>Health &amp; Wellbeing</option><option>Emergency Support</option><option>Community Impact</option><option>Personal Journey</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field form-full"><label>Story Title</label><input type="text" placeholder="Give your story a title" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field form-full"><label>Your Story</label>
+            <textarea placeholder="Tell your story here — what happened, how Childsphere helped, what changed for you..." required style="resize:vertical;min-height:120px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);font-family:inherit;font-size:.9rem;outline:none;"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="form-submit">Submit My Story 🌟</button>
+      </form>
+      <div class="form-success" id="storySuccess">✅ Thank you for sharing your story! Our team will review it and may contact you before publishing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════════ -->
+<section id="testimonials" class="section">
+  <div class="sec-inner">
+    <div class="sec-head text-center reveal">
+      <div class="tag tag-teal">Community Voices</div>
+      <h2 class="sec-title">What they say about <em>Childsphere</em></h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <p>"Childsphere showed me that my feelings matter just as much as my grades. The emotional wellbeing videos helped me talk to my teacher about something scary that was happening at home."</p>
+        <div class="testi-footer"><div class="tav" style="background:#DBEAFE;color:#1D4ED8">CM</div><div><div class="t-name">Chisanga M., 12</div><div class="t-loc">Ndola, Zambia</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p>"My daughter came home and told me about her rights. She said 'Mama, I have a right to be safe.' That moment changed everything. Thank you Childsphere for giving her a voice."</p>
+        <div class="testi-footer"><div class="tav" style="background:#D1FAE5;color:#065F46">GK</div><div><div class="t-name">Grace K., Parent</div><div class="t-loc">Lusaka, Zambia</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p>"When I called 116 I was terrified. But the emergency support helped me. Now I volunteer as a Peer Educator to make sure other children know they are not alone."</p>
+        <div class="testi-footer"><div class="tav" style="background:#FEE2E2;color:#991B1B">AN</div><div><div class="t-name">Anonymous, 17</div><div class="t-loc">Zambia</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     NEWSLETTER
+══════════════════════════════════════════════════════════ -->
+<section id="newsletter">
+  <div class="newsletter-inner reveal">
+    <div class="tag" style="background:rgba(255,255,255,.15);color:#fff;display:inline-flex;margin-bottom:1rem"><i class="fa-solid fa-envelope"></i> Stay Connected</div>
+    <h2>Get Childsphere updates straight to your inbox</h2>
+    <p>News, new videos, upcoming activities, success stories, and emergency resources — delivered monthly. Free forever.</p>
+    <form class="newsletter-form" onsubmit="submitNewsletter(event)">
+      <input class="newsletter-input" type="email" placeholder="your@email.com" required>
+      <button class="newsletter-btn" type="submit">Subscribe 💙</button>
+    </form>
+    <p id="newsletterSuccess" style="display:none;color:#fff;margin-top:1rem;font-weight:700">✅ Subscribed! Thank you for joining the Childsphere community.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FINAL CTA
+══════════════════════════════════════════════════════════ -->
+<section id="final-cta">
+  <div class="container text-center">
+    <h2 class="reveal">Ready to make childhood <em style="font-style:normal;color:var(--sun)">louder, safer, and happier?</em></h2>
+    <div class="final-btns reveal">
+      <a href="#videos" class="btn btn-white btn-lg">▶ Watch Videos</a>
+      <a href="#activities" class="btn btn-outline-white btn-lg"><i class="fa-solid fa-gamepad"></i> Try Activities</a>
+      <a href="#donate" class="btn btn-sun btn-lg"><i class="fa-solid fa-hand-holding-heart"></i> Donate via Sonka</a>
+      <a href="#blog" class="btn btn-outline-white btn-lg"><i class="fa-solid fa-newspaper"></i> Read Stories</a>
+      <a href="#emergency" class="btn btn-rose btn-lg">🚨 Emergency Help</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="childsphere.jpeg" alt="Childsphere Logo" onerror="this.style.display='none'">
+      <p>Lusaka, Zambia · Youth-led for children's rights &amp; wellbeing since 2024. Every child matters — always.</p>
+      <div class="f-social">
+        <a href="https://www.facebook.com/people/Childsphere/61584705343467/" target="_blank" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/childsphere/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#about">About Childsphere</a></li>
+        <li><a href="#videos">Wellbeing Videos</a></li>
+        <li><a href="#activities">Activities for All Ages</a></li>
+        <li><a href="#programs">Our Programs</a></li>
+        <li><a href="#gallery">Photo Gallery</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Community</h5>
+      <ul>
+        <li><a href="#blog">Stories &amp; Blog</a></li>
+        <li><a href="#team">Know Our Team</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#donate">Donate via Sonka</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <address>
+        📍 Lusaka, Zambia<br>
+        📧 hello@childsphere.org<br>
+        📞 +260 977 123 456<br>
+        💬 WhatsApp available
+      </address>
+    </div>
+    <div>
+      <h5>Emergency</h5>
+      <ul>
+        <li><a href="tel:116" style="color:#F87171;font-weight:700">📞 116 — Childline Zambia</a></li>
+        <li><a href="tel:933" style="color:#22D3EE;font-weight:700">📞 933 — Lifeline Zambia</a></li>
+        <li><a href="tel:991">991 / 999 — Police</a></li>
+      </ul>
+      <div style="margin-top:1.5rem;padding:14px;background:rgba(244,63,94,.12);border-radius:var(--r12);border:1px solid rgba(244,63,94,.2);">
+        <p style="font-size:.78rem;color:#F87171;font-weight:700;line-height:1.5">🚨 For urgent emergencies, always call 116 or 933 immediately. Available 24/7, free, confidential.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Childsphere · Every child's rights and wellbeing matter</span>
+    <span>Built with 💙 in Lusaka, Zambia · Youth-led since 2024</span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+/* ── Navbar scroll shadow ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20);
+});
+
+/* ── Mobile menu ── */
+function toggleMobileMenu(){
+  const d=document.getElementById('mobileDrawer');
+  const ic=document.getElementById('hamIcon');
+  const open=d.style.display==='flex';
+  d.style.display=open?'none':'flex';
+  ic.className=open?'fa-solid fa-bars':'fa-solid fa-times';
+}
+function closeMobile(){
+  document.getElementById('mobileDrawer').style.display='none';
+  document.getElementById('hamIcon').className='fa-solid fa-bars';
+}
+
+/* ── Scroll reveal ── */
+const revEls=document.querySelectorAll('.reveal');
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1});
+revEls.forEach(el=>revObs.observe(el));
+
+/* ── Video play (thumbnail → embed) ── */
+function playVideo(id, ytId){
+  const thumbWrap=document.getElementById(id+'ThumbWrap') || document.querySelector(`[onclick="playVideo('${id}','${ytId}')"]`);
+  const embedWrap=document.getElementById(id+'Embed');
+  const iframe=document.getElementById(id+'Iframe');
+  if(!embedWrap||!iframe) return;
+  iframe.src=`https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+  embedWrap.classList.add('active');
+  if(thumbWrap) thumbWrap.classList.add('hidden');
+}
+
+/* ── Impact counters ── */
+function animateCounters(){
+  const list=[
+    {id:'stat1',target:14820,dur:1800},
+    {id:'stat2',target:124700,dur:1600},
+    {id:'stat3',target:1843,dur:1400},
+    {id:'stat4',target:14200,dur:1700}
+  ];
+  list.forEach(({id,target,dur})=>{
+    let s=0; const el=document.getElementById(id);
+    if(!el) return;
+    const step=Math.ceil(target/(dur/16));
+    const t=setInterval(()=>{
+      s=Math.min(s+step,target);
+      el.textContent=s.toLocaleString();
+      if(s>=target)clearInterval(t);
+    },16);
+  });
+}
+const impSec=document.getElementById('impact');
+if(impSec){
+  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){animateCounters();io.disconnect();}},{threshold:.4});
+  io.observe(impSec);
+}
+
+/* ── Sonka progress bar animation ── */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const b=document.getElementById('sonkaBar');
+    if(b) b.style.width='62.6%';
+  },600);
+  // Simulate live donation ticks
+  let raised=312840;
+  setInterval(()=>{
+    raised+=Math.floor(Math.random()*500+100);
+    const pct=Math.min((raised/500000)*100,100).toFixed(1);
+    const el=document.getElementById('liveAmount');
+    const pel=document.getElementById('sonkaPct');
+    const bar=document.getElementById('sonkaBar');
+    if(el) el.textContent='K '+raised.toLocaleString();
+    if(pel) pel.textContent=pct+'% funded';
+    if(bar) bar.style.width=pct+'%';
+  },8000);
+});
+
+/* ── Activity age switcher ── */
+function switchAge(panelId, btn){
+  document.querySelectorAll('.activities-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.age-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── Mini Quiz answers ── */
+function toggleMiniQuiz(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+}
+function answerMQ(optsId, selected, correct, feedbackId){
+  const opts=document.getElementById(optsId).querySelectorAll('.mq-opt');
+  opts.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct) b.classList.add('correct');
+    else if(i===selected && selected!==correct) b.classList.add('wrong');
+  });
+  const fb=document.getElementById(feedbackId);
+  if(fb){
+    fb.className='mq-feedback '+(selected===correct?'win':'lose');
+    fb.textContent=selected===correct?'🎉 Correct! Well done!':'❌ Not quite — the highlighted answer is correct!';
+  }
+}
+
+/* ── Story forms ── */
+function toggleStoryForm(id){
+  document.getElementById(id).classList.toggle('open');
+}
+function submitStory(id){
+  const form=document.getElementById(id);
+  const ta=form.querySelector('textarea');
+  if(!ta||!ta.value.trim()){alert('Please write something first!');return;}
+  ta.value='';
+  form.innerHTML='<div style="padding:10px 0;color:var(--green);font-weight:700">✅ Thank you! Your story has been submitted to Childsphere.</div>';
+}
+
+/* ── Drawing pad ── */
+const pads={};
+function togglePad(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+  if(el.classList.contains('open')&&!pads[id]){
+    initPad(id);
+  }
+}
+function initPad(padId){
+  const canvasId='canvas'+padId.replace('pad','');
+  const canvas=document.getElementById(canvasId);
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  pads[padId]={ctx,color:'#EF4444',drawing:false};
+  const getPos=(e,c)=>{
+    const r=c.getBoundingClientRect();
+    const scaleX=c.width/r.width, scaleY=c.height/r.height;
+    const clientX=e.touches?e.touches[0].clientX:e.clientX;
+    const clientY=e.touches?e.touches[0].clientY:e.clientY;
+    return{x:(clientX-r.left)*scaleX,y:(clientY-r.top)*scaleY};
+  };
+  canvas.addEventListener('mousedown',e=>{pads[padId].drawing=true;const p=getPos(e,canvas);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+  canvas.addEventListener('mousemove',e=>{if(!pads[padId].drawing)return;const p=getPos(e,canvas);ctx.lineWidth=4;ctx.lineCap='round';ctx.strokeStyle=pads[padId].color;ctx.lineTo(p.x,p.y);ctx.stroke();});
+  canvas.addEventListener('mouseup',()=>pads[padId].drawing=false);
+  canvas.addEventListener('mouseleave',()=>pads[padId].drawing=false);
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();pads[padId].drawing=true;const p=getPos(e,canvas);ctx.beginPath();ctx.moveTo(p.x,p.y);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!pads[padId].drawing)return;const p=getPos(e,canvas);ctx.lineWidth=4;ctx.lineCap='round';ctx.strokeStyle=pads[padId].color;ctx.lineTo(p.x,p.y);ctx.stroke();},{passive:false});
+  canvas.addEventListener('touchend',()=>pads[padId].drawing=false);
+}
+function setPadColor(swatch, color){
+  const padEl=swatch.closest('.color-pad');
+  const padId=padEl.id;
+  if(pads[padId])pads[padId].color=color;
+  padEl.querySelectorAll('.color-swatch').forEach(s=>s.classList.remove('selected'));
+  swatch.classList.add('selected');
+}
+function clearPad(canvasId){
+  const canvas=document.getElementById(canvasId);
+  if(canvas)canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+}
+function savePad(canvasId){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas)return;
+  const a=document.createElement('a');
+  a.download='my-childsphere-drawing.png';
+  a.href=canvas.toDataURL();
+  a.click();
+}
+
+/* ── Amount buttons (Sonka) ── */
+function selectAmount(btn,val){
+  document.querySelectorAll('.amount-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('customAmtInput').value='';
+}
+
+/* ── Gallery folders ── */
+const folderData={
+  rights:{name:'⚖️ Rights Education',photos:[
+    {src:'https://picsum.photos/id/1005/600/600',alt:'Rights workshop Lusaka'},
+    {src:'https://picsum.photos/id/1006/600/600',alt:'Children rights circle'},
+    {src:'https://picsum.photos/id/1007/600/600',alt:'Rights poster activity'},
+    {src:'https://picsum.photos/id/1008/600/600',alt:'School rights session'},
+    {src:'https://picsum.photos/id/1009/600/600',alt:'Rights quiz game'},
+    {src:'https://picsum.photos/id/1010/600/600',alt:'Rights champions'}
+  ]},
+  health:{name:'🥗 Health & Nutrition',photos:[
+    {src:'https://picsum.photos/id/1016/600/600',alt:'Nutrition workshop'},
+    {src:'https://picsum.photos/id/1020/600/600',alt:'Cooking demo'},
+    {src:'https://picsum.photos/id/1025/600/600',alt:'Sports day'},
+    {src:'https://picsum.photos/id/1030/600/600',alt:'Hygiene training'},
+    {src:'https://picsum.photos/id/1035/600/600',alt:'Healthy eating'}
+  ]},
+  wellbeing:{name:'🧠 Emotional Wellbeing',photos:[
+    {src:'https://picsum.photos/id/133/600/600',alt:'Wellbeing circle'},
+    {src:'https://picsum.photos/id/134/600/600',alt:'Feelings activity'},
+    {src:'https://picsum.photos/id/135/600/600',alt:'Safe space session'},
+    {src:'https://picsum.photos/id/136/600/600',alt:'Art therapy'},
+    {src:'https://picsum.photos/id/137/600/600',alt:'Group support'},
+    {src:'https://picsum.photos/id/138/600/600',alt:'Mindfulness activity'}
+  ]},
+  safety:{name:'🛡️ Protection & Safety',photos:[
+    {src:'https://picsum.photos/id/201/600/600',alt:'Safety training'},
+    {src:'https://picsum.photos/id/202/600/600',alt:'Emergency drill'},
+    {src:'https://picsum.photos/id/203/600/600',alt:'Protection workshop'},
+    {src:'https://picsum.photos/id/204/600/600',alt:'Community awareness'}
+  ]},
+  community:{name:'🌍 Community Events',photos:[
+    {src:'https://picsum.photos/id/1009/600/600',alt:'Community gathering'},
+    {src:'https://picsum.photos/id/1044/600/600',alt:'Village outreach'},
+    {src:'https://picsum.photos/id/1050/600/600',alt:'Community celebration'},
+    {src:'https://picsum.photos/id/1060/600/600',alt:'Street awareness'},
+    {src:'https://picsum.photos/id/1070/600/600',alt:'Market day'},
+    {src:'https://picsum.photos/id/1080/600/600',alt:'Community leaders'}
+  ]},
+  team:{name:'👥 Our Team',photos:[
+    {src:'https://picsum.photos/id/106/600/600',alt:'Team at work'},
+    {src:'https://picsum.photos/id/107/600/600',alt:'Team meeting'},
+    {src:'https://picsum.photos/id/108/600/600',alt:'Facilitator training'},
+    {src:'https://picsum.photos/id/109/600/600',alt:'Team event'}
+  ]},
+  activities:{name:'🎨 Activities & Games',photos:[
+    {src:'https://picsum.photos/id/160/600/600',alt:'Drawing activity'},
+    {src:'https://picsum.photos/id/161/600/600',alt:'Quiz game'},
+    {src:'https://picsum.photos/id/162/600/600',alt:'Storytelling'},
+    {src:'https://picsum.photos/id/163/600/600',alt:'Drama'},
+    {src:'https://picsum.photos/id/164/600/600',alt:'Puzzle activity'},
+    {src:'https://picsum.photos/id/165/600/600',alt:'Creative craft'},
+    {src:'https://picsum.photos/id/166/600/600',alt:'Team game'}
+  ]},
+  emergency:{name:'🚨 Emergency Outreach',photos:[
+    {src:'https://picsum.photos/id/180/600/600',alt:'Emergency awareness'},
+    {src:'https://picsum.photos/id/181/600/600',alt:'First responder training'},
+    {src:'https://picsum.photos/id/182/600/600',alt:'Support session'},
+    {src:'https://picsum.photos/id/183/600/600',alt:'Community safety'},
+    {src:'https://picsum.photos/id/184/600/600',alt:'Hotline awareness'}
+  ]}
+};
+let currentFolder=null;
+let currentPhotos=[];
+let lbIndex=0;
+
+function openFolder(folderId){
+  const folder=folderData[folderId];
+  if(!folder)return;
+  currentFolder=folderId;
+  currentPhotos=folder.photos;
+  document.getElementById('galleryFolders').style.display='none';
+  document.getElementById('folderContents').style.display='block';
+  document.getElementById('folderTitle').textContent=folder.name;
+  const grid=document.getElementById('photoGrid');
+  grid.innerHTML=folder.photos.map((p,i)=>`
+    <div class="photo-item" onclick="openLightbox(${i})">
+      <img src="${p.src}" alt="${p.alt}" loading="lazy">
+      <div class="photo-item-overlay"><i class="fa-solid fa-expand"></i></div>
+    </div>
+  `).join('');
+  document.getElementById('gallery').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeFolder(){
+  document.getElementById('galleryFolders').style.display='block';
+  document.getElementById('folderContents').style.display='none';
+}
+function openLightbox(idx){
+  lbIndex=idx;
+  document.getElementById('lightboxImg').src=currentPhotos[idx].src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+function lbNav(dir){
+  lbIndex=(lbIndex+dir+currentPhotos.length)%currentPhotos.length;
+  document.getElementById('lightboxImg').src=currentPhotos[lbIndex].src;
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowLeft')lbNav(-1);
+  if(e.key==='ArrowRight')lbNav(1);
+});
+
+/* ── Forms ── */
+function submitSignup(e, successId){
+  e.preventDefault();
+  const s=document.getElementById(successId);
+  if(s){s.style.display='block'; e.target.style.display='none';}
+}
+function submitNewsletter(e){
+  e.preventDefault();
+  const s=document.getElementById('newsletterSuccess');
+  if(s)s.style.display='block';
+  e.target.style.display='none';
+}
+
+console.log('%cChildsphere ✅ Full website loaded. Every child matters!','background:#0284C7;color:#fff;font-size:16px;padding:6px 12px;border-radius:8px');
+</script>
+</body>
+</html>
